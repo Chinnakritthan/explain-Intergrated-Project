@@ -11,6 +11,7 @@ const PAGES = [
   { id: 'sprint1', href: 'sprint1.html', label: 'Sprint 1' },
   { id: 'sprint2', href: 'sprint2.html', label: 'Sprint 2' },
   { id: 'sprint3', href: 'sprint3.html', label: 'Sprint 3' },
+  { id: 'sprint4', href: 'sprint4.html', label: 'Sprint 4' },
   { sep: true },
   { id: 'frontend', href: 'frontend.html', label: '🎨 Frontend' },
   { id: 'backend', href: 'backend.html', label: '⚙️ Backend' },

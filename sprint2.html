@@ -28,6 +28,7 @@
         <span class="badge be">PBI7 CHANGE</span>
       </p>
       <div class="jump-bar">
+        <a href="#where">📍 ทำตรงไหนบ้าง?</a>
         <a href="#req">📋 5 PBI</a>
         <a href="#file-flow">🗺️ แผนผังไฟล์</a>
         <a href="#auth">🔐 Auth (PBI3)</a>
@@ -39,6 +40,33 @@
         <a href="quiz.html">📝 ทำข้อสอบ FE Sprint 2</a>
       </div>
     </section>
+
+    <h2 id="where">📍 แผนที่: Sprint 2 ทำตรงไหนบ้าง? (ไฟล์ไหนทำอะไร)</h2>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>PBI / ฟีเจอร์</th><th>🗄️ Database</th><th>⚙️ Backend</th><th>🎨 Frontend</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>PBI 3</b><br>SIGN-IN (Keycloak OIDC + PKCE)</td>
+            <td>ไม่เก็บข้อมูล นศ. (TR-04)</td>
+            <td>— (ตรวจ token จริงเพิ่มใน Sprint 3 PBI 10)</td>
+            <td><span class="file fe">index.html</span> (ลิงก์ My Schedule)<br><span class="file auth">js/config.js</span> · <span class="file auth">js/auth.js</span> (<code>requireSignIn</code>, <code>signOut</code>)<br><span class="file auth">js/vendor/keycloak.js</span> · <span class="file infra">frontend/serve.json</span></td>
+          </tr>
+          <tr>
+            <td><b>PBI 4</b><br>VIEW-MY-SCHEDULE &amp; Fixed vs Option</td>
+            <td>ตาราง <code>academic_settings</code>, <code>student_group_ranges</code><br><span class="file db">db_design/sprint2_migration.sql</span></td>
+            <td><span class="file be">routes/student.routes.js</span> · <span class="file be">routes/year-level.routes.js</span><br><span class="file be">controllers/student.controller.js</span> · <span class="file be">services/student.service.js</span><br><span class="file be">controllers/year-level.controller.js</span> · <span class="file be">services/year-level.service.js</span></td>
+            <td><span class="file fe">my-schedule.html</span> (2 ตาราง)<br><span class="file fe">js/my-schedule-api.js</span> (<code>fetchStudentProfile</code>, <code>fetchYearSchedules</code>, <code>fetchStudentSelections</code>)<br><span class="file fe">js/components/my-schedule-renderer.js</span> (<code>renderStudentHeader</code>, <code>renderStudentTables</code>)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 5–7</b><br>Select / Remove / Change Section</td>
+            <td>ตาราง <code>selections</code> (PK: <code>student_id, course_id</code>)</td>
+            <td><span class="file be">controllers/selection.controller.js</span><br><span class="file be">services/selection.service.js</span> (<code>addSelection</code>, <code>removeSelection</code>, <code>changeSelection</code>, <code>resetStudentSelections</code>)<br><span class="file be">repositories/selection.repository.js</span></td>
+            <td><span class="file fe">js/my-schedule-api.js</span> (<code>selectCourseSection</code>, <code>removeCourseSelection</code>, <code>changeCourseSection</code>)<br><span class="file fe">js/my-schedule-main.js</span> (<code>handleSelect</code>, <code>handleRemove</code>, <code>handleChange</code>)<br><span class="file fe">js/components/my-schedule-renderer.js</span> (<code>showMessageDialog</code>, <code>showChangeDialog</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 id="req">5 PBI ที่ปล่อยใน Sprint 2</h2>
     <div class="grid c2">

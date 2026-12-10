@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sprint 4 — ยกเลิกคาบ, นัดชดเชย/สอนเพิ่ม และเตือนเวลาชน | ITB-CSV Explained</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github.min.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+</head>
+<body data-page="sprint4">
+<div class="layout">
+  <aside class="toc"></aside>
+  <main>
+
+    <section class="hero">
+      <div class="kicker">SPRINT 4 · 24–30 NOVEMBER 2026</div>
+      <h1>Sprint 4 — ยกเลิกคาบ, นัดชดเชย/สอนเพิ่ม และเตือนเวลาชน</h1>
+      <p class="lead"><b>Sprint Goal:</b> “A lecturer can cancel or restore class sessions (including holiday batches), schedule/move/cancel make-up or extra classes, and get warned if a make-up clashes with other classes.”<br>
+        Sprint สุดท้ายที่เติมเต็มบทบาทของ <b>Lecturer</b> และส่งผลถึงมุมมองตารางรายสัปดาห์ของ <b>Student</b> แบบเรียลไทม์โดยไม่โหลดหน้าซ้ำ</p>
+      <p>
+        <span class="badge fe">PBI13 CANCEL-SESSION</span>
+        <span class="badge be">PBI14 ADD-MAKEUP-SESSION</span>
+        <span class="badge warn">PBI15 WARN-MAKEUP-CLASH</span>
+      </p>
+      <div class="jump-bar">
+        <a href="#where">📍 ทำตรงไหนบ้าง?</a>
+        <a href="#file-flow">🗺️ แผนผังไฟล์</a>
+        <a href="#db">🗄️ Database (+2 ตาราง)</a>
+        <a href="#clock">⏱️ X-Today &amp; เวลาเริ่มคาบ</a>
+        <a href="#pbi13">❌ PBI13 Cancel &amp; Holiday</a>
+        <a href="#pbi14">📅 PBI14 Make-up &amp; Extra</a>
+        <a href="#pbi15">⚡ PBI15 Make-up Clash</a>
+      </div>
+    </section>
+
+    <!-- ================= WHERE ================= -->
+    <h2 id="where">📍 แผนที่: Sprint 4 ทำตรงไหนบ้าง? (ไฟล์ไหนทำอะไร)</h2>
+    <p>สรุปรวมทุก PBI ของ Sprint 4 ว่าแต่ละฟีเจอร์แก้หรือสร้างไฟล์ไหนบ้างในชั้น <b>Database → Backend → Frontend</b> เอาไว้ใช้อ่านทบทวนก่อนสอบปากเปล่า</p>
+
+    <div class="table-wrap">
+      <table class="t">
+        <thead>
+          <tr><th>PBI / ฟีเจอร์</th><th>🗄️ Database</th><th>⚙️ Backend</th><th>🎨 Frontend</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><b>PBI 13</b><br>Cancel / Restore Session &amp; Holiday Batch</td>
+            <td>ตาราง <code>session_cancellations</code><br><span class="file db">db_design/sprint4_migration.sql</span><br><span class="file db">backend/prisma/schema.prisma</span></td>
+            <td><span class="file be">routes/lecturer.routes.js</span><br><span class="file be">middleware/validate.js</span> (<code>checkSessionOwnership</code>, <code>validateCancelSession</code>, <code>validateBatchHolidayCancellations</code>)<br><span class="file be">controllers/cancellation.controller.js</span><br><span class="file be">services/cancellation.service.js</span><br><span class="file be">repositories/cancellation.repository.js</span><br><span class="file be">utils/clock.util.js</span></td>
+            <td><span class="file fe">my-schedule.html</span> (view <code>Holiday Sessions</code> + 3 dialogs)<br><span class="file fe">js/cancellation-api.js</span><br><span class="file fe">js/components/cancellation-dialogs.js</span><br><span class="file fe">js/components/timetable-renderer.js</span> (ปุ่ม Cancel/Restore + Note)<br><span class="file fe">js/my-schedule-main.js</span> (<code>syncCancellationAcrossViews</code>)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 14</b><br>Add Make-up / Extra Class, Move &amp; Cancel Make-up</td>
+            <td>ตาราง <code>makeup_sessions</code> + คอลัมน์ <code>class_time_start</code>, <code>class_time_end</code> ใน <code>academic_settings</code></td>
+            <td><span class="file be">routes/lecturer.routes.js</span><br><span class="file be">middleware/validate.js</span> (<code>checkMakeupScheduleOwnership</code>, <code>checkMakeupOwnership</code>, <code>validateCreateMakeup</code>, <code>validateUpdateMakeup</code>)<br><span class="file be">controllers/makeup.controller.js</span><br><span class="file be">services/makeup.service.js</span><br><span class="file be">repositories/makeup.repository.js</span><br><span class="file be">services/academic.service.js</span> (+<code>classTimeStart/End</code>, <code>examPeriods</code>)</td>
+            <td><span class="file fe">my-schedule.html</span> (<code>#makeup-dialog</code>, <code>#cancel-makeup-dialog</code>, ปุ่ม <code>Add Extra Class</code>)<br><span class="file fe">js/makeup-api.js</span><br><span class="file fe">js/components/makeup-dialogs.js</span><br><span class="file fe">js/components/timetable-renderer.js</span> (<code>makeup-row</code> + Note)<br><span class="file fe">js/my-schedule-main.js</span> (<code>syncMakeupAcrossWeeks</code>)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 15</b><br>Warn Make-up Clash (<code>409 schedule-clash</code> + <code>acceptClash</code>)</td>
+            <td>Query วันที่เดียวกันจาก <code>sessions</code> + <code>session_cancellations</code> + <code>makeup_sessions</code></td>
+            <td><span class="file be">controllers/makeup.controller.js</span> (ส่งต่อ <code>acceptClash</code>)<br><span class="file be">repositories/makeup.repository.js</span> (<code>findSessionsOnDate</code>, <code>findScheduledMakeupsOnDate</code>)<br><span class="file be">services/makeup.service.js</span> (<code>isTargetFixedSchedule</code>, <code>validateMakeupClash</code>)</td>
+            <td><span class="file fe">my-schedule.html</span> (<code>#makeup-clash-dialog</code>)<br><span class="file fe">js/components/makeup-dialogs.js</span> (<code>showMakeupClashDialog</code>)<br><span class="file fe">js/my-schedule-main.js</span> (ดัก <code>409 schedule-clash</code> ใน Add/Extra/Move แล้วยิงซ้ำพร้อม <code>acceptClash: true</code>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= FILE FLOW ================= -->
+    <h2 id="file-flow">🗺️ แผนผังไฟล์ที่เชื่อมโยงกันใน Sprint 4</h2>
+    <pre class="mermaid">
+flowchart LR
+  subgraph FE["🎨 Frontend (my-schedule.html)"]
+    MM["my-schedule-main.js"]
+    TR["timetable-renderer.js"]
+    CD["cancellation-dialogs.js"]
+    MD["makeup-dialogs.js"]
+    CA["cancellation-api.js"]
+    MA["makeup-api.js"]
+    MM --> TR
+    MM --> CD
+    MM --> MD
+    MM --> CA
+    MM --> MA
+  end
+  subgraph BE["⚙️ Backend (/api/v1/lecturers/:username/...)"]
+    LR["lecturer.routes.js"]
+    MW["auth.middleware + validate.js"]
+    CC["cancellation.controller → service → repo"]
+    MC["makeup.controller → service → repo"]
+    CLK["utils/clock.util.js"]
+    LR --> MW
+    MW --> CC
+    MW --> MC
+    CC --> CLK
+    MC --> CLK
+  end
+  subgraph DB["🗄️ Database (+2 Tables, +2 Cols)"]
+    SC[("session_cancellations")]
+    MS[("makeup_sessions")]
+    AS[("academic_settings<br/>+class_time_start/end")]
+    SS[("sessions")]
+  end
+  CA -- "PUT/PATCH/GET/POST" --> LR
+  MA -- "POST/PUT/PATCH" --> LR
+  CC --> SC
+  CC --> SS
+  MC --> MS
+  MC --> SS
+  MC --> AS
+    </pre>
+
+    <!-- ================= DB ================= -->
+    <h2 id="db">🗄️ Database — เพิ่ม 2 ตารางใหม่ + 2 คอลัมน์ (รวมเป็น 13 ตาราง)</h2>
+    <p>หัวใจสำคัญของ Sprint 4 คือ <b>“ตาราง <code>sessions</code> (1,181 แถว) ห้ามแก้โครงสร้างเดิม”</b> แต่แยกการยกเลิกและการนัดชดเชยออกมาเป็น 2 ตารางใหม่แทน เพื่อให้ข้อมูลคาบต้นทางยังอยู่ครบ</p>
+
+    <pre class="mermaid">
+erDiagram
+  sessions ||--o| session_cancellations : "0..1 (UNIQUE session_id)"
+  lecturers ||--o{ session_cancellations : "cancelled/restored by"
+  courses_schedule ||--o{ makeup_sessions : "1:N"
+  sessions ||--o{ makeup_sessions : "0..N (optional session_id)"
+  lecturers ||--o{ makeup_sessions : "owner (lecturer_id)"
+
+  session_cancellations {
+    int id PK
+    int session_id UK,FK
+    int lecturer_id FK
+    enum status "CANCELLED|RESTORED"
+    varchar reason "NULL allowed"
+    datetime created_at
+    datetime updated_at
+  }
+  makeup_sessions {
+    int id PK
+    int schedule_id FK
+    int session_id FK "NULL = Extra class"
+    int lecturer_id FK "owner"
+    date date
+    time start_time
+    time end_time
+    varchar room "1..20"
+    enum status "SCHEDULED|CANCELLED"
+    date prev_date "NULL if unchanged"
+    time prev_start_time
+    time prev_end_time
+    varchar prev_room
+  }
+    </pre>
+
+    <div class="grid c3">
+      <div class="card db">
+        <h4>1. <code>session_cancellations</code></h4>
+        <p class="small">1 session มีแถว cancellation ได้มากสุด 1 แถว (<code>UNIQUE(session_id)</code>) — พอกด Restore จะเปลี่ยน <code>status = 'RESTORED'</code> และล้าง <code>reason = null</code> ไม่ลบแถวทิ้ง เพื่อให้ Note ยังโชว์ได้ว่าเคย Restored เมื่อไหร่</p>
+      </div>
+      <div class="card db">
+        <h4>2. <code>makeup_sessions</code></h4>
+        <p class="small">เก็บทั้ง Make-up (<code>session_id</code> ชี้ไปคาบที่ถูกยกเลิก) และ Extra Class (<code>session_id = NULL</code>) พร้อม 4 คอลัมน์ <code>prev_*</code> เก็บเฉพาะค่าเก่าที่เพิ่งถูกย้าย และ <code>lecturer_id</code> บอกว่าใครคือเจ้าของ</p>
+      </div>
+      <div class="card db">
+        <h4>3. <code>academic_settings</code></h4>
+        <p class="small">เพิ่ม <code>class_time_start = 08:00:00</code> และ <code>class_time_end = 21:00:00</code> ส่งออกไปทาง <code>GET /api/v1/semester</code> พร้อม <code>examPeriods</code> เพื่อให้ Frontend กับ Backend ใช้กติกาเดียวกันโดยไม่ hardcode</p>
+      </div>
+    </div>
+
+    <div class="callout tip"><span class="t">💡 Idempotent Migration บน VM</span>
+      ไฟล์ <span class="file db">db_design/sprint4_migration.sql</span> ใช้ <code>information_schema.COLUMNS</code> + <code>PREPARE/EXECUTE</code> เช็คก่อน <code>ALTER TABLE</code> และใช้ <code>CREATE TABLE IF NOT EXISTS</code> ทำให้รันซ้ำกี่รอบก็ไม่พังและไม่ล้างข้อมูล <code>selections</code> ของนักศึกษา</div>
+
+    <!-- ================= CLOCK & X-TODAY ================= -->
+    <h2 id="clock">⏱️ กฎเรื่องเวลา: <code>X-Today</code> และ “คาบที่เริ่มแล้วห้ามแก้”</h2>
+    <p>กฎกลางของ PBI 13–15 คือ <b>ถ้าคาบเรียนหรือ Make-up ถึงเวลาเริ่มแล้ว (<code>date + startTime</code> ในโซน <code>+07:00 Asia/Bangkok</code> &le; เวลาปัจจุบัน)</b> จะไม่สามารถ Cancel, Restore หรือ Move ได้ → Backend ต้องตอบ <code>409 session-started</code></p>
+    <div class="grid c2">
+      <div class="card be">
+        <h4>ฝั่ง Backend (<span class="file be">utils/clock.util.js</span>)</h4>
+        <p class="small">อ่าน header <code>X-Today</code> ใน <code>POST / PUT / PATCH</code> ของ PBI 13–15 (ถ้าไม่มีค่อยใช้ <code>new Date()</code> ของเครื่อง) ถ้า <code>X-Today</code> ผิดรูปแบบ ISO 8601 → ตอบ <code>400</code> field <code>X-Today</code></p>
+      </div>
+      <div class="card fe">
+        <h4>ฝั่ง Frontend (<span class="file fe">utils/date-utils.js</span>)</h4>
+        <p class="small"><b>หน้าเว็บห้ามส่ง header <code>X-Today</code> เองเด็ดขาด!</b> แต่ซ่อนปุ่มของคาบที่เริ่มแล้วด้วยเวลาจากเบราว์เซอร์ (<code>Date.now()</code>) และถ้ากดปุ่มทันตอนที่เวลาเพิ่งเลยแล้ว Backend ตอบ <code>409 session-started</code> → จำ ID ไว้ใน <code>startedSessionIds</code> / <code>startedMakeupIds</code> แล้วซ่อนปุ่มทันทีโดยไม่ยิง GET ซ้ำ</p>
+      </div>
+    </div>
+
+    <script type="text/x-code" data-path="backend/src/utils/clock.util.js" data-note="แปลงวัน+เวลาคาบเรียนเป็นเวลาไทย (+07:00) แล้วเทียบเป็น Instant">
+      export function getSessionStartUtc(sessionDate, startTime) {
+        const dateStr = formatIsoDate(sessionDate);
+        const timeStr = formatIsoTime(startTime);
+        return new Date(`${dateStr}T${timeStr}:00.000+07:00`);
+      }
+
+      export function hasSessionStarted(sessionDate, startTime, nowDate) {
+        const sessionStart = getSessionStartUtc(sessionDate, startTime);
+        return sessionStart.getTime() <= nowDate.getTime();
+      }
+    </script>
+
+    <!-- ================= PBI 13 ================= -->
+    <h2 id="pbi13">❌ PBI 13 — Cancel / Restore Session &amp; Holiday Sessions</h2>
+    <div class="grid c2">
+      <div class="pbi">
+        <div><span class="id">PBI 13</span> · <span class="name">Cancel &amp; Restore รายคาบ</span></div>
+        <ul class="small">
+          <li><code>PUT .../sessions/:id/cancellation</code> → ยกเลิกคาบ (<code>200</code>). เหตุผล (<code>reason</code>) ตัดช่องว่าง 1–100 ตัวอักษร บรรทัดเดียว <b>บังคับกรอก ยกเว้นวันหยุด (Holiday)</b></li>
+          <li><code>PATCH .../sessions/:id/cancellation</code> (<code>{ "status": "RESTORED" }</code>) → กู้คืนคาบ (<code>200</code>). ถ้ามี Make-up ที่ <code>SCHEDULED</code> ค้างอยู่ → <code>409 has-makeup</code></li>
+          <li><b>Co-teachers:</b> อาจารย์ที่สอน <code>schedule</code> เดียวกันสามารถ Cancel/Restore แทนกันได้ (ตรวจสิทธิ์ใน <code>checkSessionOwnership</code> → <code>403 not-your-session</code>)</li>
+          <li><b>Note Column:</b> แสดงการกระทำล่าสุดด้วยเวลาไทย (<code>Asia/Bangkok</code>) เช่น <code>Cancelled on 20/11/2026 10:05: Lecturer at a conference</code> หรือ <code>Restored on 21/11/2026 08:40</code></li>
+        </ul>
+      </div>
+      <div class="pbi">
+        <div><span class="id">PBI 13</span> · <span class="name">มุมมองที่ 3: Holiday Sessions (<code>?view=holidays</code>)</span></div>
+        <ul class="small">
+          <li><code>GET .../holiday-sessions</code> → ดึงคาบสอนของอาจารย์ที่ตรงกับวันหยุดทั้งหมด</li>
+          <li>แสดง Checkbox เฉพาะคาบที่ยังไม่ถูกยกเลิกและยังไม่เริ่ม → กด <b>Cancel Selected Sessions</b></li>
+          <li><code>POST .../holiday-cancellations</code> (<code>sessionIds</code>: 1–20 IDs ไม่ซ้ำ) → ทำงานแบบ <b>Partial Success (ไม่ใช่ All-or-Nothing)</b> ตอบ <code>200 { cancelled, failed }</code></li>
+          <li>ใน Frontend แสดงผลใน <code>#message-dialog</code> เช่น <code>Cancelled 2 of 3 sessions.</code> พร้อมบรรทัดบอกสาเหตุแต่ละคาบที่พลาด (<code>data-testid="failed"</code>)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout note"><span class="t">🔄 ซิงก์ Cache ข้าม View โดยไม่ยิง GET ซ้ำ (TR-06)</span>
+      ใน <span class="file fe">js/my-schedule-main.js</span> ฟังก์ชัน <code>syncCancellationAcrossViews(sessionId, cancellation)</code> จะวนอัปเดตสถานะของ <code>sessionId</code> เดียวกันในทั้ง <code>sessionsCache</code> (Weekly Timetable) และ <code>holidaySessionsCache</code> (Holiday Sessions) พร้อมกันทันทีที่ได้ <code>200</code></div>
+
+    <!-- ================= PBI 14 ================= -->
+    <h2 id="pbi14">📅 PBI 14 — Add Make-up, Extra Class, Move &amp; Cancel Make-up</h2>
+    <p>แยกเป็น 2 ช่องทางเปิด Dialog เดียวกัน (<code>#makeup-dialog</code>): ปุ่ม <b>Add Make-up</b> บนแถวคาบที่ถูกยกเลิก (ส่ง <code>sessionId</code>) และปุ่ม <b>Add Extra Class</b> ด้านบนตาราง (เลือก <code>scheduleId</code> จาก dropdown, <code>sessionId = null</code>)</p>
+
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>Endpoint</th><th>สิ่งที่ทำ</th><th>เงื่อนไข / Error สำคัญ</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><code>POST .../makeups</code></td>
+            <td>สร้าง Make-up หรือ Extra Class (<code>201</code>)</td>
+            <td>ตรวจวันอยู่ในภาคเรียน, ไม่ใช่วันสอบ, เวลา <code>08:00–21:00</code>, <code>startTime &lt; endTime</code>, เริ่มหลังเวลาปัจจุบัน, ห้อง 1–20 ตัวอักษร (<code>400</code>) · ถ้าใส่ <code>sessionId</code> ต้องถูกยกเลิกแล้ว (<code>409 not-cancelled</code>)</td>
+          </tr>
+          <tr>
+            <td><code>PUT .../makeups/:id</code></td>
+            <td>ย้ายวัน/เวลา/ห้อง Make-up (<code>200</code>)</td>
+            <td><b>เฉพาะ Owner (คนที่สร้าง) เท่านั้น!</b> (<code>403 not-your-makeup</code>) · ถ้าค่าเหมือนเดิมทุกช่อง → <code>409 same-slot</code> · เก็บเฉพาะฟิลด์ที่เปลี่ยนลง <code>previous</code> (ฟิลด์ที่ไม่เปลี่ยนเป็น <code>null</code>)</td>
+          </tr>
+          <tr>
+            <td><code>PATCH .../makeups/:id</code></td>
+            <td>ยกเลิก Make-up (<code>200</code>, <code>{ status: "CANCELLED" }</code>)</td>
+            <td>เฉพาะ Owner · ยกเลิกแล้วเป็น <b>Final (กู้คืนไม่ได้)</b> แต่แถวยังแสดงในตารางพร้อม Note <code>Cancelled on ...</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout tip"><span class="t">✨ รายละเอียด UX สำคัญใน <span class="file fe">makeup-dialogs.js</span></span>
+      • <b>Date เริ่มต้นที่วันพรุ่งนี้</b> (<code>plusDays(getTodayBangkok(), 1)</code>), เวลาและห้องดึงจากคาบต้นทาง<br>
+      • <b>เปลี่ยน Start Time แล้ว End Time เลื่อนตามอัตโนมัติ</b> โดยรักษาความยาวคาบเดิม (<code>lengthMin</code>) ไว้<br>
+      • <b>เมื่อบันทึกสำเร็จ (201/200):</b> <code>syncMakeupAcrossWeeks(savedMakeup)</code> จะยัดหรือย้ายแถว Make-up เข้าไปยังสัปดาห์ปลายทางใน <code>sessionsCache</code> ทันที (รองรับการย้ายข้ามสัปดาห์โดยไม่ยิง GET ซ้ำ!)</div>
+
+    <!-- ================= PBI 15 ================= -->
+    <h2 id="pbi15">⚡ PBI 15 — แจ้งเตือน Make-up เวลาชน (<code>WARN-MAKEUP-CLASH</code>)</h2>
+    <p>คล้ายกับ PBI 11 ของนักศึกษา แต่เปลี่ยนจากเทียบ “สัปดาห์ 1–15” เป็นเทียบ <b>“วันเดียวกัน (<code>date</code> เดียวกัน)”</b> และต้องเช็คผลกระทบต่อทั้ง <b>ตัวอาจารย์เอง</b> และ <b>นักศึกษาที่เรียนวิชานั้น</b></p>
+
+    <div class="grid c2">
+      <div class="card be">
+        <h4>✅ สิ่งที่ “ต้องเช็คชน” (ในวันที่เดียวกัน)</h4>
+        <ul class="small">
+          <li><b>กฎ 4.2.1 (ของอาจารย์เจ้าของ):</b> Sessions ปกติทุกคาบที่อาจารย์คนนี้สอน (รวมวันหยุดด้วย) ที่ไม่ถูก Cancel + Make-ups ที่ <code>SCHEDULED</code> ของอาจารย์คนนี้</li>
+          <li><b>กฎ 4.2.2 (วิชา CORE ที่มี Group A หรือ B):</b> วิชาบังคับ (<code>CORE</code>) ของชั้นปีเดียวกันที่มี <code>studentGroup</code> เดียวกันหรือ <code>null</code> — ทั้ง Sessions และ Scheduled Make-ups (ไม่ว่าอาจารย์คนไหนเป็นคนนัด!)</li>
+          <li><b>กฎ 4.2.3 (วิชา ELECTIVE หรือ CORE ที่ไม่มี Group):</b> วิชาบังคับ (<code>CORE</code>) ของชั้นปีนั้น <b>ทั้ง Group A, B และ null</b> (เพราะนักศึกษาในห้องอาจอยู่กลุ่มไหนก็ได้)</li>
+          <li><b>กฎ 4.2.4 (Schedule เดียวกัน):</b> Scheduled Make-ups อื่นของ <code>scheduleId</code> เดียวกัน (กรณี co-teacher นัดชนกัน)</li>
+        </ul>
+      </div>
+      <div class="card warn">
+        <h4>🚫 สิ่งที่ “ห้ามนำมาเช็คชน”</h4>
+        <ul class="small">
+          <li><b>คาบต้นทางที่ถูกทดแทน</b> (<code>excludeSessionId</code>)</li>
+          <li><b>Session ที่ถูก Cancel</b> และ <b>Make-up ที่ถูก Cancel</b></li>
+          <li><b>Selections (วิชาเลือกของนักศึกษา)</b> เพราะไม่ใช่ข้อมูลลงทะเบียนที่ยืนยันตัวคนเรียนทั้งหมด</li>
+          <li><b>ตัว Make-up เองตอนกด Move</b> (<code>excludeMakeupId</code>)</li>
+          <li><b>เวลาแค่แตะกัน</b> เช่น <code>09:30-12:30</code> กับ <code>12:30-15:30</code> ไม่ถือว่าชน (ใช้ <code>startA &lt; endB &amp;&amp; startB &lt; endA</code>)</li>
+        </ul>
+      </div>
+    </div>
+
+    <script type="text/x-code" data-path="backend/src/services/makeup.service.js" data-note="กฎเลือกวิชาบังคับของนักศึกษา + ลำดับเรียง clashes (PBI 15)">
+      function isTargetFixedSchedule(candidateSchedule, targetSchedule) {
+        if (candidateSchedule.course.type !== 'CORE') return false;
+        if (candidateSchedule.course.yearLevel !== targetSchedule.course.yearLevel) return false;
+
+        // กฎ 4.2.2: ถ้าเป็น CORE ที่มี Group -> เช็คเฉพาะ Group เดียวกันหรือ null
+        const targetIsCoreWithGroup =
+          targetSchedule.course.type === 'CORE' && Boolean(targetSchedule.studentGroup);
+        if (targetIsCoreWithGroup) {
+          return candidateSchedule.studentGroup === null ||
+                 candidateSchedule.studentGroup === targetSchedule.studentGroup;
+        }
+        // กฎ 4.2.3: อื่นๆ (ELECTIVE หรือ CORE ไม่มี Group) -> เช็ค CORE ทั้งหมดของชั้นปีนั้น
+        return true;
+      }
+
+      // การเรียงลำดับผลลัพธ์ clashes: เวลาเริ่ม -> SESSION มาก่อน MAKEUP -> id น้อยไปมาก
+      clashes.sort((a, b) =>
+        a.startTime.localeCompare(b.startTime) ||
+        (a.kind === b.kind ? 0 : a.kind === 'SESSION' ? -1 : 1) ||
+        a.id - b.id
+      );
+    </script>
+
+    <h3>ตามรอยการทำงานของ PBI 15 แบบทีละขั้น (กดถัดไป ▶)</h3>
+    <div class="stepper" data-title="Flow: อาจารย์กด Save Make-up แล้วเจอเวลาชน → กด Cancel → กด Save anyway">
+      <div class="step">
+        <div class="where"><span class="badge fe">STEP 1</span><span class="file fe">makeup-dialogs.js</span> → <span class="file fe">my-schedule-main.js</span></div>
+        <p>อาจารย์กรอกวันที่/เวลา/ห้อง ใน <code>#makeup-dialog</code> แล้วกด <b>Save</b> → <code>submitAdd(false)</code> ยิง <code>POST /api/v1/lecturers/:u/makeups</code> (ยังไม่ส่ง <code>acceptClash</code>)</p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge be">STEP 2</span><span class="file be">validate.js</span> → <span class="file be">makeup.controller.js</span> → <span class="file be">makeup.service.js</span></div>
+        <p>Backend ตรวจ Error ตามลำดับ <code>401 → 403 → 400 → 404 → 409 (not-cancelled/same-slot/session-started)</code> ให้ผ่านก่อน แล้วค่อยเรียก <code>validateMakeupClash()</code> เป็นด่านสุดท้าย</p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge warn">STEP 3</span><span class="file be">makeup.service.js</span> → <span class="file be">errorHandler.js</span></div>
+        <p>เจอคาบที่ชน (เช่น <code>INT120 Section 2</code> และ <code>INT130 Section 1</code>) และ <code>acceptClash !== true</code> → โยน <code>409</code> <code>urn:itb-csv:problem:schedule-clash</code> พร้อม array <code>clashes</code> (ไม่มีการเขียนลง DB)</p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge fe">STEP 4</span><span class="file fe">my-schedule-main.js</span> → <span class="file fe">makeup-dialogs.js</span></div>
+        <p>Frontend เห็น <code>status === 409</code> และ <code>shortType === 'schedule-clash'</code> → <b>ไม่ปิด <code>#makeup-dialog</code></b> แต่เปิด <code>#makeup-clash-dialog</code> ซ้อนขึ้นมาแสดงข้อความ <code>"This make-up overlaps:"</code> และรายการ <code>data-testid="clash"</code></p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge fe">STEP 5</span>กด <b>Cancel</b> หรือ <b>Esc</b></div>
+        <p>ปิดเฉพาะ <code>#makeup-clash-dialog</code> → หน้าต่าง <code>#makeup-dialog</code> ด้านหลังยังเปิดอยู่พร้อมค่าที่กรอกไว้ครบ และ <b>ไม่ยิง request ใดๆ</b></p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge ok">STEP 6</span>กด <b>Save anyway</b></div>
+        <p>ปิด <code>#makeup-clash-dialog</code> แล้วเรียก <code>submitAdd(true)</code> ส่ง payload เดิมเป๊ะๆ พร้อม <code>"acceptClash": true</code> → Backend ข้าม <code>validateMakeupClash</code> → บันทึกลง <code>makeup_sessions</code> → ตอบ <code>201</code> → ปิด <code>#makeup-dialog</code> และอัปเดตแถวในตารางทันที!</p>
+      </div>
+    </div>
+
+  </main>
+</div>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

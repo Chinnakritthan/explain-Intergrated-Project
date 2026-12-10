@@ -16,16 +16,17 @@
   <main>
 
     <section class="hero">
-      <div class="kicker">LAYER DEEP DIVE · BACKEND (SPRINT 1–3 + OVERVIEW)</div>
+      <div class="kicker">LAYER DEEP DIVE · BACKEND (SPRINT 1–4 + OVERVIEW)</div>
       <h1>⚙️ Backend Architecture — แยกเจาะลึกทีละ Sprint + ภาพรวม</h1>
       <p class="lead">Backend ใช้ <b>Node.js (ESM) + Express 4 + Prisma 6 + jose</b> วางโครงแบบ <b>5-Layer Architecture</b> ชัดเจน หน้านี้จะพาไล่ดูตั้งแต่โครงสร้างภาพรวม แล้วเจาะทีละ Sprint ว่าแต่ละ Sprint เพิ่ม Endpoint, Middleware และ Business Logic อะไรเข้ามาบ้าง</p>
-      <p><span class="badge be">13 REST Routes</span> <span class="badge auth">JWKS Auth (jose)</span> <span class="badge be">RFC 9457</span> <span class="badge db">Prisma 6</span></p>
+      <p><span class="badge be">22 REST Routes</span> <span class="badge auth">JWKS Auth (jose)</span> <span class="badge be">RFC 9457</span> <span class="badge db">Prisma 6</span></p>
       <div class="jump-bar">
         <a href="#overview">📌 ภาพรวม Backend</a>
         <a href="#be-s1">1️⃣ Sprint 1 (Public API)</a>
-        <a href="#be-s2">2️⃣ Sprint 2 (Student & CRUD)</a>
+        <a href="#be-s2">2️⃣ Sprint 2 (Student &amp; CRUD)</a>
         <a href="#be-s3">3️⃣ Sprint 3 (Auth, RFC 9457, Clash, Sessions)</a>
-        <a href="#summary">🔁 สรุปวิวัฒนาการ & ทางเลือก</a>
+        <a href="#be-s4">4️⃣ Sprint 4 (Cancel, Make-up &amp; Make-up Clash)</a>
+        <a href="#summary">🔁 สรุปวิวัฒนาการ &amp; ทางเลือก</a>
       </div>
     </section>
 
@@ -43,14 +44,14 @@
       <div class="node db"><b>5. Repository</b>คุย DB ผ่าน Prisma<br><span class="small muted">5 ไฟล์</span></div>
     </div>
 
-    <h3 id="endpoints">ตารางรวม API Endpoints ทั้งหมด (13 เส้น · Sprint 1–3)</h3>
+    <h3 id="endpoints">ตารางรวม API Endpoints ทั้งหมด (22 เส้น · Sprint 1–4)</h3>
     <div class="table-wrap">
       <table class="t">
         <thead><tr><th>Method &amp; Endpoint</th><th>Sprint</th><th>สิทธิ์เข้าถึง</th><th>สายงาน (Middleware → Controller → Service)</th></tr></thead>
         <tbody>
           <tr><td><code>GET /api/v1/health</code></td><td>1</td><td><span class="badge gray">Open</span></td><td><code>health.controller</code></td></tr>
           <tr><td><code>GET /api/v1/schedules[?yearLevel]</code></td><td>1, 3</td><td><span class="badge gray">Open</span></td><td><code>validateSchedulesQuery</code> → <code>schedule-filter.controller</code> → <code>schedule(.filter).service</code></td></tr>
-          <tr><td><code>GET /api/v1/semester</code></td><td>3</td><td><span class="badge gray">Open</span></td><td><code>academic.controller</code> → <code>academic.service</code></td></tr>
+          <tr><td><code>GET /api/v1/semester</code></td><td>3, 4</td><td><span class="badge gray">Open</span></td><td><code>academic.controller</code> → <code>academic.service</code> (+<code>classTimeStart/End</code>, <code>examPeriods</code>)</td></tr>
           <tr><td><code>GET /api/v1/year-levels/:n/schedules</code></td><td>2, 3</td><td><span class="badge auth">student | lecturer</span></td><td><code>validateYearLevelSchedules</code> → <code>year-level.controller</code> → <code>year-level.service</code></td></tr>
           <tr><td><code>GET /api/v1/students/:id</code></td><td>2, 3</td><td><span class="badge auth">student + self</span></td><td><code>validateStudentIdParam</code> → <code>student.controller</code> → <code>student.service</code></td></tr>
           <tr><td><code>GET /api/v1/students/:id/selections</code></td><td>2, 3</td><td><span class="badge auth">student + self</span></td><td><code>validateStudentIdParam</code> → <code>selection.controller</code> → <code>selection.service</code></td></tr>
@@ -58,9 +59,18 @@
           <tr><td><code>PUT /api/v1/students/:id/selections/:courseId</code></td><td>2, 3</td><td><span class="badge auth">student + self</span></td><td><code>express.json()</code> → <code>validateUpdateSelection</code> → <code>selection.service.changeSelection</code></td></tr>
           <tr><td><code>DELETE /api/v1/students/:id/selections/:courseId</code></td><td>2, 3</td><td><span class="badge auth">student + self</span></td><td><code>validateDeleteSelection</code> → <code>selection.service.removeSelection</code></td></tr>
           <tr><td><code>DELETE /api/v1/students/:id/selections</code></td><td>2, 3</td><td><span class="badge auth">student + self</span></td><td><code>validateStudentIdParam</code> → <code>selection.service.resetStudentSelections</code></td></tr>
-          <tr><td><code>GET /api/v1/students/:id/sessions?date=</code></td><td>3</td><td><span class="badge auth">student + self</span></td><td><code>validateStudentIdParam</code> → <code>validateSessionDate</code> → <code>student.service.getStudentSessions</code></td></tr>
+          <tr><td><code>GET /api/v1/students/:id/sessions?date=</code></td><td>3, 4</td><td><span class="badge auth">student + self</span></td><td><code>validateStudentIdParam</code> → <code>validateSessionDate</code> → <code>student.service.getStudentSessions</code> (+<code>cancellation</code>, <code>makeups</code>)</td></tr>
           <tr><td><code>GET /api/v1/lecturers/:u/schedules</code></td><td>3</td><td><span class="badge auth">lecturer + self</span></td><td><code>lecturer.controller</code> → <code>lecturer.service.getSchedulesByUsername</code></td></tr>
-          <tr><td><code>GET /api/v1/lecturers/:u/sessions?date=</code></td><td>3</td><td><span class="badge auth">lecturer + self</span></td><td><code>validateSessionDate</code> → <code>lecturer.service.getLecturerSessions</code></td></tr>
+          <tr><td><code>GET /api/v1/lecturers/:u/sessions?date=</code></td><td>3, 4</td><td><span class="badge auth">lecturer + self</span></td><td><code>validateSessionDate</code> → <code>lecturer.service.getLecturerSessions</code> (+<code>cancellation</code>, <code>makeups</code>)</td></tr>
+          <tr><td><code>PUT /api/v1/lecturers/:u/sessions/:id/cancellation</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>checkSessionOwnership</code> → <code>validateCancelSession</code> → <code>cancellation.service.cancelSession</code></td></tr>
+          <tr><td><code>PATCH /api/v1/lecturers/:u/sessions/:id/cancellation</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>checkSessionOwnership</code> → <code>validateRestoreSession</code> → <code>cancellation.service.restoreSession</code></td></tr>
+          <tr><td><code>GET /api/v1/lecturers/:u/holiday-sessions</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>cancellation.controller</code> → <code>cancellation.service.getHolidaySessions</code></td></tr>
+          <tr><td><code>POST /api/v1/lecturers/:u/holiday-cancellations</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>validateBatchHolidayCancellations</code> → <code>cancellation.service.batchCancelHolidaySessions</code></td></tr>
+          <tr><td><code>DELETE /api/v1/lecturers/:u/cancellations</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>cancellation.service.resetLecturerCancellations</code> (Test support 204)</td></tr>
+          <tr><td><code>POST /api/v1/lecturers/:u/makeups</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>checkMakeupScheduleOwnership</code> → <code>validateCreateMakeup</code> → <code>makeup.service.createMakeup</code> (PBI14–15)</td></tr>
+          <tr><td><code>PUT /api/v1/lecturers/:u/makeups/:id</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>checkMakeupOwnership</code> → <code>validateUpdateMakeup</code> → <code>makeup.service.moveMakeup</code> (PBI14–15)</td></tr>
+          <tr><td><code>PATCH /api/v1/lecturers/:u/makeups/:id</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>checkMakeupOwnership</code> → <code>validateCancelMakeup</code> → <code>makeup.service.cancelMakeup</code></td></tr>
+          <tr><td><code>DELETE /api/v1/lecturers/:u/makeups</code></td><td>4</td><td><span class="badge auth">lecturer + self</span></td><td><code>makeup.service.resetMakeups</code> (Test support 204)</td></tr>
         </tbody>
       </table>
     </div>
@@ -185,6 +195,27 @@ flowchart LR
         selectionController.createSelection  // ด่าน 6: 404 → 409 → 201
       );
     </script>
+
+    <!-- ================= SPRINT 4 ================= -->
+    <div class="sprint-banner s4">
+      <h2 id="be-s4">4️⃣ Sprint 4 — Cancel Session, Make-up Sessions &amp; Make-up Clash (+9 Endpoints)</h2>
+      <p>ขยาย <code>lecturer.routes.js</code> เพิ่มอีก 9 เส้นทาง พร้อมระบบเช็คเวลา <code>X-Today</code> (<code>clock.util.js</code>), Ownership middleware (<code>not-your-session</code> / <code>not-your-makeup</code>) และระบบตรวจเวลาชนรายวันของ PBI 15</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card be">
+        <h4>PBI 13: Cancellation Layer</h4>
+        <p class="small"><span class="file be">cancellation.controller.js</span> → <span class="file be">cancellation.service.js</span> → <span class="file db">cancellation.repository.js</span><br>
+        • รักษาลำดับ Error <code>401 → 403 (not-your-session) → 400 (X-Today/reason) → 404 → 409 (already-cancelled / not-cancelled / session-started / has-makeup)</code><br>
+        • Batch <code>POST .../holiday-cancellations</code> แยกผลลัพธ์เป็น <code>{ cancelled, failed }</code> ทีละ ID</p>
+      </div>
+      <div class="card auth">
+        <h4>PBI 14–15: Make-up &amp; Clash Layer</h4>
+        <p class="small"><span class="file be">makeup.controller.js</span> → <span class="file be">makeup.service.js</span> → <span class="file db">makeup.repository.js</span><br>
+        • ตรวจช่วงวันเปิดเทอม, วันสอบ, เวลา <code>08:00–21:00</code> และเวลาอนาคต (<code>validateMakeupSlot</code>)<br>
+        • <code>validateMakeupClash()</code> ตรวจคาบชนในวันที่เดียวกันของอาจารย์เจ้าของ + วิชา <code>CORE</code> ของนักศึกษา (กฎ 4.2.2–4.2.4) และคืน <code>409 schedule-clash</code> พร้อม array <code>clashes</code> ถ้า <code>acceptClash !== true</code></p>
+      </div>
+    </div>
 
     <!-- ================= SUMMARY & ALTERNATIVES ================= -->
     <div class="sprint-banner ov">

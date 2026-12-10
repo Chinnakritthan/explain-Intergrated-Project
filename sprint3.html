@@ -27,6 +27,7 @@
         <span class="badge fe">PBI12 WEEKLY TIMETABLE</span>
       </p>
       <div class="jump-bar">
+        <a href="#where">📍 ทำตรงไหนบ้าง?</a>
         <a href="#overview">📋 ภาพรวม 5 PBI</a>
         <a href="#pbi8">👩‍🏫 PBI8 อาจารย์</a>
         <a href="#pbi9">🛡️ PBI9 RFC 9457</a>
@@ -35,6 +36,45 @@
         <a href="#pbi12">📅 PBI12 Weekly Timetable</a>
       </div>
     </section>
+
+    <h2 id="where">📍 แผนที่: Sprint 3 ทำตรงไหนบ้าง? (ไฟล์ไหนทำอะไร)</h2>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>PBI / ฟีเจอร์</th><th>🗄️ Database</th><th>⚙️ Backend</th><th>🎨 Frontend</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>PBI 8</b><br>VIEW-LECTURER-SCHEDULE &amp; Instructor</td>
+            <td>ตาราง <code>lecturers</code>, <code>schedule_lecturer</code> (M:N)<br><span class="file db">db_design/sprint3_migration.sql</span></td>
+            <td><span class="file be">routes/lecturer.routes.js</span> · <span class="file be">controllers/lecturer.controller.js</span><br><span class="file be">services/lecturer.service.js</span> · <span class="file be">repositories/lecturer.repository.js</span><br><span class="file be">services/year-level.service.js</span> (+<code>lecturers[]</code>)</td>
+            <td><span class="file fe">my-schedule.html</span> (ตาราง <code>teaching-schedule</code> + คอลัมน์ <code>Instructor</code>)<br><span class="file fe">js/components/my-schedule-renderer.js</span> (<code>renderTeachingSchedule</code>)<br><span class="file fe">js/utils/formatters.js</span> (<code>formatLecturers</code>)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 9</b><br>VALIDATE-REQUESTS &amp; RFC 9457</td>
+            <td>—</td>
+            <td><span class="file be">middleware/validate.js</span> (ตรวจ parameter/body ทุกเส้น)<br><span class="file be">middleware/errorHandler.js</span> (<code>PROBLEM_TYPES</code>, <code>application/problem+json</code>)</td>
+            <td><span class="file fe">js/components/filter.js</span> (ลบ <code>?yearLevel</code> ผิดด้วย <code>replaceState</code>)<br><span class="file fe">js/my-schedule-api.js</span> (ตรวจ <code>400</code> field <code>studentId</code>)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 10</b><br>PROTECT-API (JWT / JWKS)</td>
+            <td>—</td>
+            <td><span class="file auth">middleware/auth.middleware.js</span> (<code>requireAccessToken</code>, <code>requireRole</code>, <code>requireSelf</code> ด้วย <code>jose</code>)</td>
+            <td><span class="file auth">js/auth.js</span> (<code>authFetch</code> + <code>updateToken(30)</code>)<br><span class="file fe">js/components/modal.js</span> (<code>showSessionModal</code> สำหรับ 401/403)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 11</b><br>WARN-SELECTION-CLASH</td>
+            <td>เพิ่มแถว 93–97 ใน <code>courses_schedule</code></td>
+            <td><span class="file be">services/selection.service.js</span> (<code>isScheduleClashing</code>, <code>findScheduleClashes</code>, <code>validateScheduleClash</code>)</td>
+            <td><span class="file fe">my-schedule.html</span> (<code>#clash-dialog</code>)<br><span class="file fe">js/components/my-schedule-renderer.js</span> (<code>showClashDialog</code>)<br><span class="file fe">js/my-schedule-main.js</span> (ส่งซ้ำพร้อม <code>acceptClash: true</code>)</td>
+          </tr>
+          <tr>
+            <td><b>PBI 12</b><br>VIEW-WEEKLY-TIMETABLE (1,181 Sessions)</td>
+            <td>ตาราง <code>academic_weeks</code>, <code>holidays</code>, <code>exam_periods</code>, <code>sessions</code></td>
+            <td><span class="file be">routes/academic.routes.js</span> · <span class="file be">services/academic.service.js</span><br><span class="file be">services/student.service.js</span> · <span class="file be">services/lecturer.service.js</span><br><span class="file be">utils/week.util.js</span> · <span class="file be">utils/session.formatter.js</span></td>
+            <td><span class="file fe">js/timetable-api.js</span> · <span class="file fe">js/utils/date-utils.js</span><br><span class="file fe">js/components/timetable-renderer.js</span><br><span class="file fe">js/my-schedule-main.js</span> (<code>sessionsCache</code> + <code>?view=&amp;date=</code> routing)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 id="overview">ภาพรวม 5 PBI ของ Sprint 3</h2>
     <div class="table-wrap">

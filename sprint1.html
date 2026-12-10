@@ -22,6 +22,7 @@
         Sprint แรกคือการวาง <b>โครงทั้ง 3 ชั้น</b> ให้ครบ: ตาราง DB แรก → API แรก → หน้าเว็บแรก</p>
       <p><span class="badge fe">PBI1 VIEW-ALL-SCHEDULE</span> <span class="badge fe">PBI2 VIEW-SCHEDULE-BY-YEAR-LEVEL</span></p>
       <div class="jump-bar">
+        <a href="#where">📍 ทำตรงไหนบ้าง?</a>
         <a href="#req">📋 Requirement</a>
         <a href="#file-flow">🗺️ แผนผังไฟล์</a>
         <a href="#db">🗄️ Database</a>
@@ -30,6 +31,27 @@
         <a href="#lessons">✅ บทเรียน</a>
       </div>
     </section>
+
+    <h2 id="where">📍 แผนที่: Sprint 1 ทำตรงไหนบ้าง? (ไฟล์ไหนทำอะไร)</h2>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>PBI / ฟีเจอร์</th><th>🗄️ Database</th><th>⚙️ Backend</th><th>🎨 Frontend</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>PBI 1</b><br>VIEW-ALL-SCHEDULE &amp; Health</td>
+            <td>ตาราง <code>courses</code>, <code>courses_schedule</code><br><span class="file db">db_design/setdatabase.sql</span><br><span class="file db">database/init.sql</span><br><span class="file db">backend/prisma/schema.prisma</span></td>
+            <td><span class="file be">src/server.js</span> · <span class="file be">src/app.js</span><br><span class="file be">routes/health.routes.js</span> · <span class="file be">controllers/health.controller.js</span><br><span class="file be">routes/schedule.routes.js</span> · <span class="file be">services/schedule.service.js</span><br><span class="file be">repositories/schedule.repository.js</span><br><span class="file be">utils/schedule.formatter.js</span> · <span class="file be">utils/schedule.sorter.js</span></td>
+            <td><span class="file fe">frontend/index.html</span> · <span class="file fe">css/style.css</span><br><span class="file fe">js/main.js</span> · <span class="file fe">js/api.js</span><br><span class="file fe">js/components/table-renderer.js</span><br><span class="file fe">js/components/modal.js</span><br><span class="file fe">js/utils/formatters.js</span></td>
+          </tr>
+          <tr>
+            <td><b>PBI 2</b><br>VIEW-SCHEDULE-BY-YEAR-LEVEL</td>
+            <td>ใช้คอลัมน์ <code>courses.year_level</code> (1–4)</td>
+            <td><span class="file be">middleware/validate.js</span> (<code>validateSchedulesQuery</code>)<br><span class="file be">controllers/schedule-filter.controller.js</span><br><span class="file be">services/schedule-filter.service.js</span><br><span class="file be">repositories/schedule.repository.js</span> (<code>findByYearLevel</code>)</td>
+            <td><span class="file fe">js/components/filter.js</span> (<code>getYearFromUrl</code>, <code>updateFilterButtons</code>, <code>updateUrl</code>, <code>initFilter</code>)<br><span class="file fe">js/api.js</span> (<code>allSchedulesCache</code> + <code>yearCache</code> กันยิงซ้ำ TR-06)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <h2 id="req">Requirement ที่ต้องทำ</h2>
     <div class="grid c2">

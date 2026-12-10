@@ -276,6 +276,7 @@ li { margin: 6px 0; }
 .sprint-banner.s1 { border-left-color: var(--fe); }
 .sprint-banner.s2 { border-left-color: var(--be); }
 .sprint-banner.s3 { border-left-color: var(--db); }
+.sprint-banner.s4 { border-left-color: var(--auth); }
 .sprint-banner.ov { border-left-color: var(--infra); }
 .sprint-banner h2 { margin: 0; padding: 0; border: 0; font-size: calc(22px * var(--font-scale)); }
 .sprint-banner p { margin: 2px 0 0; font-size: calc(14px * var(--font-scale)); color: var(--muted); width: 100%; }

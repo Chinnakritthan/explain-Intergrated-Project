@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deploy, Docker & CI/CD (แยกตาม Sprint + ภาพรวม) | ITB-CSV Explained</title>
+  <title>Deploy, Docker &amp; CI/CD — คู่มือการ Deploy ฉบับเต็ม | ITB-CSV Explained</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github.min.css">
@@ -16,33 +16,35 @@
   <main>
 
     <section class="hero">
-      <div class="kicker">LAYER DEEP DIVE · DEPLOYMENT, DOCKER &amp; CI (SPRINT 1–3 + OVERVIEW)</div>
-      <h1>🚀 Deploy, Proxy &amp; CI Quality Gate — แยกทีละ Sprint + ภาพรวม</h1>
-      <p class="lead">เบื้องหลังโครงสร้างพื้นฐาน (Infrastructure), 4 Docker Containers (TR-02), เส้นทาง Proxy 3 ชั้น และระบบทดสอบอัตโนมัติใน GitHub Actions (808 บรรทัด) ที่พัฒนาควบคู่มาทุก Sprint</p>
-      <p><span class="badge infra">4 Containers</span> <span class="badge infra">Reverse Proxy</span> <span class="badge infra">GitHub Actions</span> <span class="badge ok">Playwright E2E</span></p>
+      <div class="kicker">LAYER DEEP DIVE · DEPLOYMENT, DOCKER, NGINX &amp; CI (SPRINT 1–4)</div>
+      <h1>🚀 วิธีการ Deploy, Docker Compose &amp; CI Quality Gate</h1>
+      <p class="lead">คู่มือฉบับเต็มสำหรับการ Deploy ระบบ <b>IT-Bangmod Class Schedule Viewing System (<code>itb-csv</code>)</b> บน Ubuntu VM ด้วย <b>Docker Compose + Nginx Reverse Proxy + Express/Prisma + MySQL 8.4</b> ครบทั้งไฟล์ Config, เหตุผลการตั้งค่า, คำสั่ง Deploy/Update แบบ Low-Downtime, การ Migrate DB และ Troubleshooting</p>
+      <p><span class="badge infra">4 Containers</span> <span class="badge infra">Nginx Reverse Proxy</span> <span class="badge db">MySQL 8.4 Volume</span> <span class="badge ok">Playwright E2E</span></p>
       <div class="jump-bar">
-        <a href="#overview">📌 ภาพรวม Network &amp; Gate</a>
-        <a href="#ops-s1">1️⃣ Sprint 1 (4 Containers &amp; Gate)</a>
-        <a href="#ops-s2">2️⃣ Sprint 2 (Secret Path &amp; Portal)</a>
-        <a href="#ops-s3">3️⃣ Sprint 3 (CI Mock JWKS &amp; Full Suite)</a>
-        <a href="#summary">🔁 สรุป Playwright &amp; ทางเลือก</a>
+        <a href="#overview">📌 สถาปัตยกรรม 4 Containers</a>
+        <a href="#deploy-files">📂 ไฟล์ใน deploy/ &amp; .env</a>
+        <a href="#config-deepdive">⚙️ เจาะลึกโค้ด Config</a>
+        <a href="#deploy-steps">🛠️ ขั้นตอน Deploy &amp; Update</a>
+        <a href="#db-ops">🗄️ Backup &amp; DB Migration</a>
+        <a href="#troubleshoot">🔍 Troubleshooting</a>
+        <a href="#sprint-ops">📅 วิวัฒนาการ Sprint 1–4 &amp; CI</a>
       </div>
     </section>
 
     <!-- ================= OVERVIEW ================= -->
     <div class="sprint-banner ov">
-      <h2 id="overview">📌 ภาพรวมเส้นทาง Request (Proxy 3 ชั้น → 4 Containers)</h2>
-      <p>ระบบของทีมไม่ได้รับทราฟฟิกจากผู้ใช้โดยตรง แต่ต้องวิ่งผ่าน Proxy ของมหาลัยและของวิชาก่อนมาถึง VM ของเรา</p>
+      <h2 id="overview">📌 1. สถาปัตยกรรมเส้นทาง Request (Proxy 3 ชั้น → 4 Containers)</h2>
+      <p>ระบบทั้งหมดรันด้วย <b>Docker Compose (<code>compose.yaml</code>)</b> ภายใต้ชื่อโปรเจกต์ <code>zap</code> แยก 4 Containers ตามกฎ <b>TR-02</b> โดยเปิดพอร์ตออกสู่ภายนอกเฉพาะ <code>zap-proxy-1</code> (พอร์ต <code>80</code> และ <code>443</code>)</p>
     </div>
 
     <pre class="mermaid">
 flowchart LR
   B["🧑‍💻 Browser<br/>bscit.sit.kmutt.ac.th<br/>/intproj26/TEAM-PATH/..."] --> UP["1. University Proxy<br/>(Valid TLS Cert)"]
   UP --> CP["2. Course Proxy<br/>(Forward ตาม Team Path)"]
-  CP -->|"HTTPS 443<br/>ส่ง Path เดิมมาด้วย!"| NP["3. VM Proxy (Nginx)<br/>container: proxy"]
-  NP -->|"/intproj26/TEAM-PATH/"| FE["container: frontend<br/>(Static HTML/CSS/JS)"]
-  NP -->|"/intproj26/TEAM-PATH/api/v1/*"| BE["container: backend<br/>(Express :3000)"]
-  BE -->|"TCP :3306"| DB[("container: database<br/>(MySQL 8.4)")]
+  CP -->|"HTTPS :443<br/>(HTTP :80 → 308 HTTPS)"| NP["3. zap-proxy-1<br/>nginx:1.30-alpine<br/>TLS + HTTP/2 + Gzip"]
+  NP -->|"/intproj26/TEAM-PATH/"| FE["zap-web-1 (zap/web:1.0)<br/>nginx:1.30-alpine (:80)<br/>Static HTML/CSS/ES Mod"]
+  NP -->|"/intproj26/TEAM-PATH/api/"| BE["zap-api-1 (zap/api:1.0)<br/>node:22-alpine (:3000)<br/>USER node · Express+Prisma"]
+  BE -->|"mysql://db:3306"| DB[("zap-db-1 (mysql:8.4)<br/>External Volume: zap-db-data<br/>utf8mb4")]
     </pre>
 
     <div class="grid c2">
@@ -59,45 +61,351 @@ flowchart LR
       </div>
     </div>
 
-    <!-- ================= SPRINT 1 ================= -->
+    <!-- ================= DEPLOY FILES ================= -->
     <div class="sprint-banner s1">
-      <h2 id="ops-s1">1️⃣ Sprint 1 — วางโครง 4 Containers &amp; ผ่าน Gate แรก</h2>
-      <p>เป้าหมาย: Deploy ขึ้น VM ที่ <code>/intproj26/ip26-zap/</code> แยก 4 containers ให้คุยกันได้ และ import DB ด้วย UTF-8</p>
+      <h2 id="deploy-files">📂 2. โครงสร้างไฟล์ใน <code>deploy/</code> และตำแหน่งวางจริงบน VM</h2>
+      <p>ไฟล์ที่ไม่ใช่ความลับ (non-secret) เก็บรวมไว้ในโฟลเดอร์ <code>deploy/</code> บน Git ส่วนไฟล์ความลับ (<b>Secret</b>) อยู่เฉพาะบนเครื่อง VM ห้าม Commit ขึ้น Git เด็ดขาด</p>
     </div>
-    <ul>
-      <li><b>Container 1 (proxy):</b> Nginx รับ HTTPS 443 แยกเส้นทางไฟล์ static ไป frontend และ <code>/api/v1/*</code> ไป backend</li>
-      <li><b>Container 2 (frontend):</b> เสิร์ฟไฟล์ HTML/CSS/JS ล้วน ภายใต้ path ของทีม</li>
-      <li><b>Container 3 (backend):</b> รัน Node.js Express + Prisma (อ่าน <code>DATABASE_URL</code> ชี้ไป hostname ของ database container)</li>
-      <li><b>Container 4 (database):</b> MySQL 8.4 รัน <span class="file db">database/init.sql</span> พร้อม <code>utf8mb4</code></li>
-      <li><b>บทเรียนสำคัญจาก Sprint 1:</b> หลายทีมตก Gate เพราะ <code>package.json</code> ของ backend ขาด <code>@prisma/client</code> หรือรัน Podman แทน Docker Engine</li>
-    </ul>
 
-    <!-- ================= SPRINT 2 ================= -->
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>ไฟล์ในโฟลเดอร์ <code>deploy/</code></th><th>ตำแหน่งใช้งานจริงบน VM (<code>/srv/project_INT504/</code>)</th><th>หน้าที่หลัก</th></tr></thead>
+        <tbody>
+          <tr><td><span class="file infra">deploy/compose.yaml</span></td><td><code>/srv/project_INT504/compose.yaml</code></td><td>กำหนดทั้ง 4 services (<code>db</code>, <code>api</code>, <code>web</code>, <code>proxy</code>), healthchecks, dependencies และ external volume <code>zap-db-data</code></td></tr>
+          <tr><td><span class="file infra">deploy/proxy/default.conf</span></td><td><code>/srv/project_INT504/proxy/default.conf</code></td><td>Nginx Reverse Proxy: HTTP→HTTPS <code>308</code>, TLS, HTTP/2, Gzip, routing ไป <code>web</code> และ <code>api</code></td></tr>
+          <tr><td><span class="file infra">deploy/backend/Dockerfile</span></td><td><code>/srv/project_INT504/backend/Dockerfile</code></td><td>Build image <code>zap/api:1.0</code> (<code>node:22-alpine</code>, <code>npm ci &amp;&amp; npx prisma generate</code>, <code>USER node</code>)</td></tr>
+          <tr><td><span class="file infra">deploy/backend/.dockerignore</span></td><td><code>/srv/project_INT504/backend/.dockerignore</code></td><td>กันไม่ให้คัดลอก <code>node_modules</code>, <code>.env*</code>, <code>Dockerfile*</code> เข้า image</td></tr>
+          <tr><td><span class="file infra">deploy/backend/.env.example</span></td><td>คัดลอกไปเป็น <code>/srv/project_INT504/backend/.env</code></td><td>Template ตัวแปร environment (เติมรหัสผ่านจริงเฉพาะบน VM)</td></tr>
+          <tr><td><span class="file infra">deploy/frontend/Dockerfile</span></td><td><code>/srv/project_INT504/frontend/Dockerfile</code></td><td>Build image <code>zap/web:1.0</code> (<code>nginx:1.30-alpine</code> เสิร์ฟไฟล์ static)</td></tr>
+          <tr><td><span class="file infra">deploy/frontend/.dockerignore</span></td><td><code>/srv/project_INT504/frontend/.dockerignore</code></td><td>กันไม่ให้คัดลอก <code>Dockerfile*</code> และ <code>.*ignore</code> เข้า image เว็บ</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout danger"><span class="t">🔒 ไฟล์ Secret ที่อยู่เฉพาะบน VM เท่านั้น (ห้าม Commit ขึ้น Git!)</span>
+      • <code>/srv/project_INT504/backend/.env</code> — เก็บ <code>DATABASE_URL</code> (รหัสผ่าน DB จริง), <code>TEAM_CODE</code>, <code>PORT</code> (mount แบบ read-only <code>:ro</code> เข้า <code>zap-api-1</code>)<br>
+      • <code>/srv/project_INT504/certs/tls.crt</code> และ <code>certs/tls.key</code> — ใบรับรอง SSL/TLS และ Private Key (mount แบบ <code>:ro</code> เข้า <code>zap-proxy-1</code>)</div>
+
+    <h3 id="env-vars">ตัวแปร Environment ใน <code>backend/.env</code></h3>
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>ตัวแปร</th><th>จำเป็น?</th><th>หน้าที่</th><th>ตัวอย่างรูปแบบค่า</th></tr></thead>
+        <tbody>
+          <tr><td><code>PORT</code></td><td>แนะนำ</td><td>พอร์ตที่ Express backend รัน</td><td><code>3000</code></td></tr>
+          <tr><td><code>TEAM_CODE</code></td><td><b>จำเป็น</b></td><td>รหัสทีม (ใช้ใน <code>/health</code> และตรวจ claim <code>azp</code> ของ JWT)</td><td><code>ip26-zap</code></td></tr>
+          <tr><td><code>DATABASE_URL</code></td><td><b>จำเป็น</b></td><td>Connection string สำหรับ Prisma ORM (ใน Docker ใช้ host = <code>db</code>)</td><td><code>mysql://&lt;USER&gt;:&lt;PASS&gt;@db:3306/zap_setdb</code></td></tr>
+          <tr><td><code>DB_HOST</code> / <code>DB_PORT</code> / <code>DB_USER</code> / <code>DB_PASSWORD</code> / <code>DB_NAME</code></td><td>Optional</td><td>ค่าแยกสำหรับ connect MySQL (Docker ใช้ <code>db:3306</code> / Local ใช้ <code>localhost:3306</code>)</td><td><code>db</code> / <code>3306</code> / <code>zap_setdb</code></td></tr>
+          <tr><td><code>KEYCLOAK_ISSUER</code> / <code>KEYCLOAK_JWKS_URI</code></td><td>Optional</td><td>Override URL ของ OIDC Realm และ JWKS endpoint (CI ใช้ชี้ไป Mock JWKS)</td><td>เว้นว่างเพื่อใช้ค่า default ของวิชา</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- ================= CONFIG DEEP DIVE ================= -->
     <div class="sprint-banner s2">
-      <h2 id="ops-s2">2️⃣ Sprint 2 — ย้ายสู่ Secret Path, Keycloak Redirect &amp; Test Runner</h2>
-      <p>เป้าหมาย: ย้ายระบบไป path ลับ (TR-01), ตั้งค่า Keycloak redirect และใช้ระบบ Run Now / Trial / Snapshot บน Sprint Portal</p>
+      <h2 id="config-deepdive">⚙️ 3. เจาะลึกโค้ดไฟล์ Deploy ทุกตัว (และเหตุผลที่ตั้งค่าแบบนั้น)</h2>
+      <p>จุดเหล่านี้คือคำถามยอดฮิตเวลาสอบปากเปล่า — กดสลับแท็บเพื่ออ่านโค้ดจริงและเหตุผลของแต่ละไฟล์</p>
     </div>
-    <div class="grid c3">
-      <div class="card infra">
-        <h4>🔒 Secret Team Path</h4>
-        <p class="small">ย้ายจาก <code>/intproj26/ip26-zap/</code> ไป <code>/intproj26/&lt;TEAM-PATH&gt;/</code> (ชื่อทีม + สุ่ม 24 ตัว) ป้องกันการลอกงาน โดย <code>/health</code> ยังตอบ <code>"team": "ip26-zap"</code></p>
+
+    <div class="tabs">
+      <div class="tab-panel" data-label="compose.yaml">
+        <script type="text/x-code" data-lang="yaml" data-path="deploy/compose.yaml" data-note="กำหนด 4 Containers + Healthchecks + External Volume">
+          name: zap
+
+          services:
+            db:
+              image: mysql:8.4
+              volumes:
+                - zap-db-data:/var/lib/mysql
+              healthcheck:
+                test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1"]
+                interval: 5s
+                timeout: 3s
+                retries: 12
+              restart: unless-stopped
+
+            api:
+              build: ./backend
+              image: zap/api:1.0
+              env_file:
+                - ./backend/.env
+              volumes:
+                - ./backend/.env:/app/.env:ro
+              depends_on:
+                db:
+                  condition: service_healthy
+              healthcheck:
+                test: ["CMD", "wget", "-qO", "/dev/null", "http://127.0.0.1:3000/api/v1/health"]
+                interval: 5s
+                timeout: 3s
+                retries: 3
+              restart: unless-stopped
+
+            web:
+              build: ./frontend
+              image: zap/web:1.0
+              restart: unless-stopped
+
+            proxy:
+              image: nginx:1.30-alpine
+              ports:
+                - "80:80"
+                - "443:443"
+              volumes:
+                - ./proxy:/etc/nginx/conf.d:ro
+                - ./certs:/etc/nginx/certs:ro
+              depends_on:
+                web:
+                  condition: service_started
+                  restart: true
+                api:
+                  condition: service_started
+                  restart: true
+              restart: unless-stopped
+
+          volumes:
+            zap-db-data:
+              external: true
+              name: zap-db-data
+        </script>
+        <ul>
+          <li><b><code>zap-db-data</code> ใช้ <code>external: true</code>:</b> แยกชีวิตของข้อมูล MySQL ออกจาก <code>compose.yaml</code> เพื่อป้องกันไม่ให้ข้อมูลหายแม้เผลอรัน <code>docker compose down -v</code></li>
+          <li><b><code>healthcheck</code> ของ <code>db</code> + <code>depends_on: condition: service_healthy</code>:</b> รอจน MySQL ตอบ <code>mysqladmin ping</code> ได้จริงก่อนค่อยสตาร์ท <code>api</code> (กัน Express พังตอนบูตเพราะ DB ยังไม่พร้อม)</li>
+          <li><b><code>healthcheck</code> ของ <code>api</code>:</b> ยิงเช็ค <code>/api/v1/health</code> เพื่อคอนเฟิร์มว่า Express + Prisma พร้อมรับ traffic ก่อนคำสั่ง <code>--wait</code> จะปล่อยผ่าน</li>
+          <li><b><code>proxy</code> ตั้ง <code>restart: true</code> ใน <code>depends_on</code>:</b> เมื่อ <code>web</code> หรือ <code>api</code> ถูก recreate และได้ IP ภายในใหม่ Nginx จะรีสตาร์ทจับ IP ใหม่ให้อัตโนมัติ (ลดโอกาส <code>502 Bad Gateway</code>)</li>
+        </ul>
       </div>
-      <div class="card auth">
-        <h4>🔐 <code>serve.json</code> &amp; Keycloak</h4>
-        <p class="small">เพิ่ม <span class="file infra">frontend/serve.json</span> (<code>"cleanUrls": false</code>) เพื่อไม่ให้ <code>npx serve</code> ลบ <code>.html</code> ออกจาก URL จน redirect URI ของ Keycloak พังตอนรันเทสบน <code>localhost:5173</code></p>
+
+      <div class="tab-panel" data-label="proxy/default.conf (Nginx)">
+        <script type="text/x-code" data-lang="nginx" data-path="deploy/proxy/default.conf" data-note="TLS Termination + HTTP/2 + Gzip + Routing (ซ่อน team path จริง)">
+          server {
+              listen 80;
+              return 308 https://$host$request_uri;
+          }
+
+          server {
+              listen 443 ssl;
+              http2 on;
+              ssl_certificate     /etc/nginx/certs/tls.crt;
+              ssl_certificate_key /etc/nginx/certs/tls.key;
+
+              gzip on;
+              gzip_vary on;
+              gzip_proxied any;
+              gzip_comp_level 5;
+              gzip_min_length 256;
+              gzip_types
+                  text/plain text/css application/javascript text/javascript
+                  application/json application/problem+json image/svg+xml;
+
+              location /intproj26/<TEAM-PATH>/ {
+                  proxy_pass http://web/;
+                  add_header Cache-Control "no-cache";
+              }
+
+              location /intproj26/<TEAM-PATH>/api/ {
+                  proxy_pass http://api:3000/api/;
+                  proxy_set_header Host              $host;
+                  proxy_set_header X-Real-IP         $remote_addr;
+                  proxy_set_header X-Forwarded-For   $proxy_add_x_forwarded_for;
+                  proxy_set_header X-Forwarded-Proto $scheme;
+              }
+          }
+        </script>
+        <ul>
+          <li><b>ทำไมใช้ <code>return 308</code> แทน <code>301</code>?</b> <code>308 Permanent Redirect</code> จะ <b>รักษา HTTP Method (<code>POST/PUT/DELETE</code>) และ Request Body</b> ไว้ครบ (ต่างจาก 301/302 ที่เบราว์เซอร์มักเปลี่ยนเป็น GET)</li>
+          <li><b><code>http2 on;</code> + <code>gzip on;</code>:</b> บีบอัด CSS/JS/JSON (รวม <code>application/problem+json</code>) ลดขนาดข้อมูล ~75–85%</li>
+          <li><b><code>Cache-Control: "no-cache"</code> ที่หน้าเว็บ:</b> บังคับให้เบราว์เซอร์ส่ง <code>ETag</code> มาเช็คกับ Nginx ทุกครั้ง (<code>304 Not Modified</code> ถ้าไม่เปลี่ยน / โหลดใหม่ทันทีเมื่อ deploy) ป้องกันปัญหา ES Modules แคชไฟล์เก่าผสมไฟล์ใหม่ข้ามเวอร์ชัน</li>
+          <li><b>ไม่เปิด <code>proxy_intercept_errors</code>:</b> เพื่อให้ Error แบบ RFC 9457 (<code>400/401/403/404/409</code>) จาก Express ส่งตรงถึง Frontend โดยไม่ถูก Nginx เปลี่ยนเป็นหน้า HTML error</li>
+          <li><b>สังเกตเครื่องหมาย <code>/</code> ท้าย <code>proxy_pass http://web/;</code> และ <code>http://api:3000/api/;</code>:</b> เป็นการ <b>ตัด prefix <code>/intproj26/&lt;TEAM-PATH&gt;/</code> ออก</b> ก่อนส่งให้ container ปลายทาง (ทำให้ Express แค่รอรับ <code>/api/v1/...</code> เหมือนตอนรันในเครื่อง)</li>
+        </ul>
       </div>
-      <div class="card be">
-        <h4>⏱️ 3 รอบทดสอบของ Portal</h4>
-        <p class="small"><b>Run Now</b> (ทุก 15 นาที) · <b>Trial</b> (จันทร์ 18:00 ซ้อมใหญ่) · <b>Snapshot</b> (จันทร์ 23:59 คิดคะแนนจริง)</p>
+
+      <div class="tab-panel" data-label="Backend Dockerfile">
+        <script type="text/x-code" data-lang="dockerfile" data-path="deploy/backend/Dockerfile" data-note="Image: zap/api:1.0">
+          FROM node:22-alpine
+          ENV HOST=0.0.0.0 PORT=3000
+          WORKDIR /app
+          COPY package*.json ./
+          COPY prisma ./prisma
+          RUN npm ci && npx prisma generate
+          COPY . .
+          USER node
+          CMD ["node", "src/server.js"]
+        </script>
+        <script type="text/x-code" data-lang="plaintext" data-path="deploy/backend/.dockerignore">
+          node_modules
+          .env*
+          Dockerfile*
+          .*ignore
+        </script>
+        <ul>
+          <li><b>Layer Caching:</b> คัดลอก <code>package*.json</code> + <code>prisma/</code> และรัน <code>npm ci &amp;&amp; npx prisma generate</code> <b>ก่อน</b> <code>COPY . .</code> — เวลาแก้เฉพาะโค้ดใน <code>src/</code> Docker จะดึงชั้น dependency จาก cache ได้เลย Build เสร็จในไม่กี่วินาที แต่ถ้าแก้ <code>schema.prisma</code> จะ generate Prisma Client ใหม่ให้อัตโนมัติ</li>
+          <li><b><code>USER node</code> (Non-root):</b> ลดความเสี่ยงด้านความปลอดภัย ไม่รัน Node.js ด้วยสิทธิ์ root ภายใน container</li>
+          <li><b><code>.dockerignore</code>:</b> กัน <code>node_modules</code> ของเครื่อง host และ <code>.env</code> ไม่ให้หลุดเข้าไปฝังใน Docker image layer</li>
+        </ul>
+      </div>
+
+      <div class="tab-panel" data-label="Frontend Dockerfile">
+        <script type="text/x-code" data-lang="dockerfile" data-path="deploy/frontend/Dockerfile" data-note="Image: zap/web:1.0">
+          FROM nginx:1.30-alpine
+          COPY . /usr/share/nginx/html/
+        </script>
+        <script type="text/x-code" data-lang="plaintext" data-path="deploy/frontend/.dockerignore">
+          Dockerfile*
+          .*ignore
+        </script>
+        <p class="small">ใช้ <code>nginx:1.30-alpine</code> ขนาดเบา คัดลอกไฟล์ static ทั้งหมด (<code>index.html</code>, <code>my-schedule.html</code>, <code>css/</code>, <code>js/</code>, <code>assets/</code>) ไปวางใน <code>/usr/share/nginx/html/</code> แล้วรอรับ request จาก <code>zap-proxy-1</code> ผ่านพอร์ต 80 ภายใน Docker network</p>
       </div>
     </div>
 
-    <!-- ================= SPRINT 3 ================= -->
+    <!-- ================= DEPLOY STEPS ================= -->
     <div class="sprint-banner s3">
-      <h2 id="ops-s3">3️⃣ Sprint 3 — GitHub Actions CI Quality Gate 808 บรรทัด (<code>ci.yml</code>)</h2>
-      <p>เป้าหมาย: สร้างระบบทดสอบอัตโนมัติครบทั้ง DB 11 ตาราง, Prisma, Auth ด้วย Mock JWKS Server และทดสอบ API ครบ PBI 1–12 ทุกครั้งที่ push</p>
+      <h2 id="deploy-steps">🛠️ 4. ขั้นตอนการ Deploy &amp; อัปเดตระบบบน Ubuntu VM</h2>
+      <p>แบ่งเป็น 3 สถานการณ์ที่ใช้จริง: ตั้งระบบครั้งแรก (First-Time Setup), อัปเดตโค้ดแบบ Low-Downtime และล้าง Cache เก่า</p>
     </div>
 
+    <div class="stepper" data-title="ขั้นตอนการ Deploy ระบบขึ้น VM ตั้งแต่ 0 จนพร้อมใช้งาน">
+      <div class="step">
+        <div class="where"><span class="badge infra">STEP 1</span>คัดลอกไฟล์ Deploy ไปวางตำแหน่งจริงบน VM</div>
+        <p>ย้ายไฟล์จาก <code>deploy/</code> ไปไว้ใน <code>/srv/project_INT504/</code> (compose, proxy config, Dockerfiles, .dockerignore)</p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge auth">STEP 2</span>ตั้งค่า Secret Files (<code>.env</code> และ <code>certs/</code>)</div>
+        <p>สร้าง <code>backend/.env</code> จาก <code>deploy/backend/.env.example</code> ใส่รหัสผ่าน DB และ <code>TEAM_CODE</code> จริง พร้อมวาง <code>tls.crt</code> และ <code>tls.key</code> ใน <code>certs/</code></p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge db">STEP 3</span>สร้าง External Volume ของ MySQL</div>
+        <p>รัน <code>docker volume create zap-db-data</code> (ถ้ายังไม่มี) เพื่อให้ข้อมูล DB แยกออกจากวงจรชีวิตของ container</p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge ok">STEP 4</span>Build &amp; สตาร์ทครบทั้ง 4 Containers</div>
+        <p>รัน <code>export COMPOSE_BAKE=false &amp;&amp; docker compose up -d --build --wait</code> แล้วเช็คด้วย <code>docker compose ps</code> ว่าทุกตัว <code>Up (healthy)</code></p>
+      </div>
+      <div class="step">
+        <div class="where"><span class="badge be">STEP 5</span>เวลาอัปเดตโค้ดใหม่ (Low-Downtime)</div>
+        <p><code>git pull</code> → (ถ้านับรวมเปลี่ยน DB ให้ backup + รัน migration ก่อน) → Build เฉพาะ <code>web api</code> → recreate <code>web api</code> ด้วย <code>--no-deps --wait</code> (ไม่แตะ <code>db</code>!) → ค่อย recreate <code>proxy</code></p>
+      </div>
+    </div>
+
+    <h3 id="first-time">4.1 ตั้งค่าและรันครั้งแรก (First-Time Setup)</h3>
+    <script type="text/x-code" data-lang="bash" data-path="VM: /srv/project_INT504" data-note="รันครั้งแรกตอนตั้งเครื่อง VM">
+      cd /srv/project_INT504
+
+      # 1) คัดลอกไฟล์ deploy ไปยังตำแหน่งใช้งานจริง
+      cp deploy/compose.yaml ./compose.yaml
+      mkdir -p proxy certs
+      cp deploy/proxy/default.conf ./proxy/default.conf
+      cp deploy/backend/Dockerfile deploy/backend/.dockerignore ./backend/
+      cp deploy/frontend/Dockerfile deploy/frontend/.dockerignore ./frontend/
+
+      # 2) สร้าง backend/.env จาก template แล้วกรอกรหัสผ่าน DB จริง (และวาง tls.crt + tls.key ใน certs/)
+      cp deploy/backend/.env.example ./backend/.env
+
+      # 3) ตรวจสอบ/สร้าง external volume ของ MySQL
+      docker volume inspect zap-db-data >/dev/null 2>&1 || docker volume create zap-db-data
+
+      # 4) Build และรันทุก container พร้อมรอจน healthy
+      export COMPOSE_BAKE=false
+      docker compose up -d --build --wait
+      docker compose ps
+    </script>
+
+    <h3 id="low-downtime">4.2 อัปเดตโค้ดแบบ Low-Downtime (ไม่รีสตาร์ท MySQL)</h3>
+    <script type="text/x-code" data-lang="bash" data-path="VM: /srv/project_INT504" data-note="ใช้ทุกครั้งหลัง git pull โค้ดใหม่">
+      cd /srv/project_INT504
+      export COMPOSE_BAKE=false
+
+      # Build image ใหม่ให้เสร็จก่อน ค่อยสลับ web + api (รอจน healthy) แล้วค่อยสลับ proxy
+      docker compose build web api \
+        && docker compose up -d --no-deps --force-recreate --wait web api \
+        && docker compose up -d --no-deps --force-recreate --wait proxy
+    </script>
+    <div class="callout tip"><span class="t">💡 ทำไมต้องใส่ <code>--no-deps</code> และ <code>--wait</code>?</span>
+      • <b><code>--no-deps</code>:</b> ป้องกันไม่ให้ <code>--force-recreate</code> พ่วงไปรีสตาร์ท <code>zap-db-1</code> (ฐานข้อมูลทำงานต่อเนื่องตลอด)<br>
+      • <b><code>--wait</code>:</b> รอจน <code>zap-api-1</code> ผ่าน healthcheck ก่อนค่อยรีสตาร์ท <code>zap-proxy-1</code> เพื่อให้ Nginx จับ IP ใหม่ของ <code>web</code>/<code>api</code> ทันทีโดยไม่เกิด <code>502 Bad Gateway</code></div>
+
+    <h3 id="prune">4.3 ล้าง Docker Image &amp; Build Cache เก่าอย่างปลอดภัย</h3>
+    <script type="text/x-code" data-lang="bash" data-path="VM: Cleanup" data-note="ไม่แตะ volume DB เด็ดขาด">
+      # ล้างเฉพาะ dangling images (<none>) และ build cache ที่เก่าเกิน 7 วัน (168 ชั่วโมง)
+      docker image prune -f
+      docker builder prune -f --filter "until=168h" --keep-storage=2GB
+    </script>
+
+    <!-- ================= DB OPERATIONS ================= -->
+    <div class="sprint-banner s4">
+      <h2 id="db-ops">🗄️ 5. การจัดการฐานข้อมูล MySQL 8.4 บน VM (Backup &amp; Migration)</h2>
+      <p>เนื่องจาก <code>zap-db-data</code> เป็น Persistent Volume การ rebuild container จะ <b>ไม่รัน <code>database/init.sql</code> ซ้ำ</b> และ <code>init.sql</code> มี <code>DROP DATABASE</code> (จะลบ <code>selections</code> ทั้งหมด) จึงต้องใช้ <b>Incremental Migration</b> แทน</p>
+    </div>
+
+    <script type="text/x-code" data-lang="bash" data-path="VM: Backup &amp; Sprint 4 Migration" data-note="ต้องใส่ --default-character-set=utf8mb4 เสมอ (TR-03)">
+      # 1) ดึงรหัสผ่าน DB จาก backend/.env (ไม่ต้องพิมพ์รหัสลง history)
+      DB_PASS=$(sed -n 's/.*:\/\/[^:]*:\([^@]*\)@.*/\1/p' /srv/project_INT504/backend/.env | head -n 1 | tr -d "\"'\r")
+
+      # 2) Backup ฐานข้อมูลก่อนอัปเดตทุกครั้ง
+      docker compose exec -T -e MYSQL_PWD="$DB_PASS" db \
+        mysqldump -u <DB_USER> --default-character-set=utf8mb4 --no-tablespaces zap_setdb \
+        > ~/backup_db_$(date +%F_%H%M).sql
+
+      # 3) รัน Incremental Migration (idempotent — รันซ้ำได้ปลอดภัย)
+      docker compose exec -T -e MYSQL_PWD="$DB_PASS" db \
+        mysql -u <DB_USER> --default-character-set=utf8mb4 < /srv/project_INT504/db_design/sprint4_migration.sql
+
+      # 4) ล้างตัวแปรรหัสผ่านออกจาก shell
+      unset DB_PASS
+    </script>
+
+    <div class="callout warn"><span class="t">⚠️ ลำดับ Zero-Error ที่ต้องจำ!</span>
+      เมื่อ <code>schema.prisma</code> เพิ่มคอลัมน์หรือตารางใหม่ (เช่น <code>class_time_start</code>, <code>session_cancellations</code>, <code>makeup_sessions</code> ใน Sprint 4) ต้องรัน <b>DB Migration ก่อน</b> (หรือพร้อมกับ) การ deploy <code>zap-api-1</code> ตัวใหม่ เพื่อไม่ให้ Prisma ยิง query เจอ <code>Unknown column</code>!<br>
+      <b>ค่าที่ถูกต้องหลัง Sprint 4 Migration:</b> <code>total_tables = 13</code>, <code>holidays(1) = วันแม่แห่งชาติ</code>, ภาคเรียน <code>2026-08-03</code> ถึง <code>2026-12-12</code>, เวลาเรียน <code>08:00–21:00</code></div>
+
+    <!-- ================= TROUBLESHOOTING ================= -->
+    <div class="sprint-banner ov">
+      <h2 id="troubleshoot">🔍 6. คำสั่งตรวจสอบและแก้ปัญหา (Troubleshooting)</h2>
+      <p>ชุดคำสั่งที่ใช้เช็คสถานะระบบบน VM เวลาเว็บเข้าไม่ได้ API พัง หรืออยากตรวจ Gzip / Cache-Control / RFC 9457</p>
+    </div>
+
+    <script type="text/x-code" data-lang="bash" data-path="VM: Health, Logs, Nginx &amp; Curl Checks">
+      # 1) เช็กสถานะและ Healthcheck ของทุก Container
+      docker compose ps
+
+      # 2) ดู Log ล่าสุดของ API และ Nginx Proxy
+      docker logs --tail 50 zap-api-1
+      docker logs --tail 50 zap-proxy-1
+
+      # 3) เช็ก Syntax ของ Nginx Config ก่อน/หลังแก้ไข proxy/default.conf
+      docker compose exec proxy nginx -t
+      docker compose restart proxy
+
+      # 4) ทดสอบ Production API, Gzip, Cache-Control และ RFC 9457 Error
+      curl -s https://bscit.sit.kmutt.ac.th/intproj26/<TEAM-PATH>/api/v1/health
+      curl -I -s -H "Accept-Encoding: gzip" https://bscit.sit.kmutt.ac.th/intproj26/<TEAM-PATH>/css/style.css | grep -iE "http/|content-encoding|cache-control"
+      curl -i -s "https://bscit.sit.kmutt.ac.th/intproj26/<TEAM-PATH>/api/v1/schedules?yearLevel=abc"
+
+      # 5) เช็กพื้นที่ Disk, RAM และพื้นที่ที่ Docker ใช้งาน
+      df -h / /var/lib/docker
+      free -h
+      docker system df
+    </script>
+
+    <!-- ================= SPRINT EVOLUTION & CI ================= -->
+    <div class="sprint-banner s1">
+      <h2 id="sprint-ops">📅 7. วิวัฒนาการ Infra &amp; CI ราย Sprint (Sprint 1 → 4)</h2>
+      <p>สรุปสิ่งที่เพิ่มขึ้นด้าน Infrastructure และ Automated Testing ในแต่ละ Sprint</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="t">
+        <thead><tr><th>Sprint</th><th>การเปลี่ยนแปลงด้าน Deploy / Infra / CI</th></tr></thead>
+        <tbody>
+          <tr><td><b>Sprint 1</b></td><td>แยก 4 containers (<code>proxy</code>, <code>web</code>, <code>api</code>, <code>db</code>), import <span class="file db">database/init.sql</span> ด้วย <code>utf8mb4</code>, ผ่าน VM Gate check (Docker Engine + <code>express</code> + <code>@prisma/client</code>)</td></tr>
+          <tr><td><b>Sprint 2</b></td><td>ย้ายจาก <code>/intproj26/ip26-zap/</code> ไป <b>Secret Team Path</b> <code>/intproj26/&lt;TEAM-PATH&gt;/</code>, เพิ่ม <span class="file infra">frontend/serve.json</span> (<code>"cleanUrls": false</code>) กัน Keycloak redirect พังบน localhost</td></tr>
+          <tr><td><b>Sprint 3</b></td><td>สร้าง GitHub Actions CI (<span class="file infra">.github/workflows/ci.yml</span>) ตรวจ syntax, import DB, Prisma validate และเปิด <b>Mock JWKS Server</b> ด้วย <code>jose</code> ทดสอบ PBI 10 แบบ Offline 100%</td></tr>
+          <tr><td><b>Sprint 4</b></td><td>รวบรวมไฟล์ deploy ทั้งหมดไว้ใน <span class="file infra">deploy/</span> + คู่มือ <span class="file infra">deploy/README.md</span>, เพิ่ม <span class="file db">db_design/sprint4_migration.sql</span> (13 ตาราง), ปรับ Nginx รองรับ <code>308</code>, HTTP/2, Gzip (รวม <code>application/problem+json</code>), <code>Cache-Control: no-cache</code> และ Low-Downtime deploy</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 id="ci-pipeline">ขั้นตอนใน GitHub Actions CI (<code>.github/workflows/ci.yml</code>)</h3>
     <div class="stepper" data-title="7 ขั้นตอนใน .github/workflows/ci.yml">
       <div class="step">
         <div class="where"><span class="badge infra">STEP 1–2</span>Checkout &amp; Setup Node.js 22</div>
@@ -108,20 +416,16 @@ flowchart LR
         <p>รัน <code>node --check</code> ตรวจ syntax ของไฟล์ <code>.js</code> ทุกไฟล์, เช็ค merge conflict markers และตรวจว่าไม่มี JS framework ต้องห้ามใน frontend</p>
       </div>
       <div class="step">
-        <div class="where"><span class="badge db">STEP 4</span>Import <code>database/init.sql</code> &amp; Verify All 11 Tables</div>
-        <p>รัน <code>mysql --default-character-set=utf8mb4 &lt; database/init.sql</code> แล้ว query ตรวจจำนวนแถวเป๊ะทุกตาราง (51 courses, 97 schedules, 26 lecturers, 1,181 sessions) และตรวจภาษาไทย/en-dash ว่า UTF-8 ไม่เพี้ยน</p>
+        <div class="where"><span class="badge db">STEP 4</span>Import <code>database/init.sql</code> &amp; Verify All 13 Tables</div>
+        <p>รัน <code>mysql --default-character-set=utf8mb4 &lt; database/init.sql</code> แล้วตรวจจำนวนแถวเป๊ะทุกตาราง (51 courses, 97 schedules, 26 lecturers, 1,181 sessions, <code>session_cancellations</code>, <code>makeup_sessions</code>) และตรวจภาษาไทย/en-dash ว่า UTF-8 ไม่เพี้ยน</p>
       </div>
       <div class="step">
-        <div class="where"><span class="badge be">STEP 5</span>Prisma Validate &amp; Verify All 11 Models</div>
-        <p>รัน <code>npm ci</code>, <code>npx prisma validate</code>, <code>npx prisma generate</code> และทดสอบ query จริงผ่าน Prisma Client ครบทั้ง 11 model</p>
+        <div class="where"><span class="badge be">STEP 5</span>Prisma Validate &amp; Verify Models</div>
+        <p>รัน <code>npm ci</code>, <code>npx prisma validate</code>, <code>npx prisma generate</code> และทดสอบ query จริงผ่าน Prisma Client</p>
       </div>
       <div class="step">
-        <div class="where"><span class="badge auth">STEP 6</span>Mock JWKS Server &amp; Test PBI 1–10 (Required)</div>
-        <p><b>เทคนิคขั้นโปร!</b> CI ใช้ <code>jose</code> สร้างคู่กุญแจ RSA ชั่วคราว + เปิด HTTP server จำลอง endpoint <code>/certs</code> (JWKS) แล้วส่ง <code>KEYCLOAK_JWKS_URI</code> ให้ Backend — ทำให้ทดสอบ PBI10 ได้ทุกเคส (token หมดอายุ, <code>azp</code> ผิดทีม, role ผิด, ข้าม studentId 403) <b>แบบ Offline 100% โดยไม่พึ่ง Keycloak จริง!</b></p>
-      </div>
-      <div class="step">
-        <div class="where"><span class="badge warn">STEP 7</span>Preview Suite สำหรับ PBI 11–12</div>
-        <p>ยิงทดสอบเคส clash (แถว 93–97, <code>acceptClash: true</code>) และเคส weekly sessions (วันหยุด, สัปดาห์สอบ, นอกเทอม)</p>
+        <div class="where"><span class="badge auth">STEP 6</span>Mock JWKS Server &amp; Test API Suite</div>
+        <p><b>เทคนิคขั้นโปร!</b> CI ใช้ <code>jose</code> สร้างคู่กุญแจ RSA ชั่วคราว + เปิด HTTP server จำลอง endpoint <code>/certs</code> (JWKS) แล้วส่ง <code>KEYCLOAK_JWKS_URI</code> ให้ Backend — ทดสอบ PBI 1–15 (รวม <code>X-Today</code>, Cancel/Restore, Make-up, Clash) <b>แบบ Offline 100%</b></p>
       </div>
       <div class="step">
         <div class="where"><span class="badge infra">JOB 2</span>Mark Production Deployment (main only)</div>
@@ -129,15 +433,10 @@ flowchart LR
       </div>
     </div>
 
-    <!-- ================= SUMMARY & ALTERNATIVES ================= -->
-    <div class="sprint-banner ov">
-      <h2 id="summary">🔁 สรุปโครงสร้าง Playwright &amp; ทางเลือกด้าน DevOps</h2>
-      <p>เปรียบเทียบ 3 โหมดของ Playwright ที่วิชาให้มา และเครื่องมือทางเลือกในงานจริง</p>
-    </div>
-
+    <h3 id="summary">🔁 โหมดการรัน Playwright 3 แบบ &amp; ทางเลือกด้าน DevOps</h3>
     <div class="grid c3">
-      <div class="card be"><h4>1. <code>--project=api</code></h4><p class="small">ยิง HTTP ตรงเข้า Backend (<code>localhost:3000</code>) ตรวจ status, shape, order, RFC 9457, JWT<br><b>นับคะแนน Done</b></p></div>
-      <div class="card fe"><h4>2. <code>--project=ui</code></h4><p class="small">เปิด Browser เข้า Frontend (<code>localhost:5173</code>) <b>stub API</b> แต่ login Keycloak จริง<br><b>ใช้ช่วยตอนพัฒนา</b></p></div>
+      <div class="card be"><h4>1. <code>--project=api</code></h4><p class="small">ยิง HTTP ตรงเข้า Backend (<code>localhost:3000</code>) ตรวจ status, shape, order, RFC 9457, JWT, X-Today<br><b>นับคะแนน Done</b></p></div>
+      <div class="card fe"><h4>2. <code>--project=ui</code></h4><p class="small">เปิด Browser เข้า Frontend (<code>localhost:5173</code>) <b>stub API</b> (<code>stub.js</code> + <code>stub4.js</code>) แต่ login Keycloak จริง<br><b>ใช้ช่วยตอนพัฒนา</b></p></div>
       <div class="card infra"><h4>3. <code>e2e</code> (ทั้งหมด)</h4><p class="small">รันชุดเทสหน้าเว็บกับ <b>เว็บจริงบน VM</b> ครบทั้ง Frontend + Backend + DB<br><b>นับคะแนน Done</b></p></div>
     </div>
 
@@ -146,7 +445,7 @@ flowchart LR
       <div class="tab-panel" data-label="CI Test: Inline Node script vs Vitest + Supertest">
         <div class="pc">
           <div class="pro"><b>✅ Inline script ใน ci.yml (ปัจจุบัน)</b><ul><li>ไม่เพิ่ม <code>devDependencies</code> ใน <code>backend/package.json</code> (ปลอดภัยกับ VM Gate check)</li></ul></div>
-          <div class="con"><b>🔁 Vitest / Jest + Supertest</b><ul><li>รันบนเครื่องนักพัฒนาได้ทันทีด้วย <code>npm test</code> ไม่ต้องรอ push ขึ้น GitHub</li><li>แยกไฟล์เทสตาม PBI อ่านง่ายกว่า YAML 808 บรรทัด</li></ul></div>
+          <div class="con"><b>🔁 Vitest / Jest + Supertest</b><ul><li>รันบนเครื่องนักพัฒนาได้ทันทีด้วย <code>npm test</code> ไม่ต้องรอ push ขึ้น GitHub</li><li>แยกไฟล์เทสตาม PBI อ่านง่ายกว่าไฟล์ YAML ยาวๆ</li></ul></div>
         </div>
       </div>
       <div class="tab-panel" data-label="Reverse Proxy: Nginx vs Caddy / Traefik">

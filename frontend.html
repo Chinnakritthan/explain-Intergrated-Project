@@ -16,16 +16,17 @@
   <main>
 
     <section class="hero">
-      <div class="kicker">LAYER DEEP DIVE · FRONTEND (SPRINT 1–3 + OVERVIEW)</div>
+      <div class="kicker">LAYER DEEP DIVE · FRONTEND (SPRINT 1–4 + OVERVIEW)</div>
       <h1>🎨 Frontend Architecture — แยกเจาะลึกทีละ Sprint + ภาพรวม</h1>
-      <p class="lead">เนื่องจาก <b>TR-05 ห้ามใช้ JS Framework</b> (React/Vue/Angular) ทีมจึงออกแบบ Frontend ด้วย <b>Modular Vanilla JS (ES Modules)</b> แบบไม่ต้องมี Build Step — หน้านี้จะพาไล่ดูตั้งแต่ <b>Sprint 1 → Sprint 2 → Sprint 3</b> ทีละไฟล์ แล้วสรุปภาพรวมทั้งชั้น</p>
-      <p><span class="badge fe">2 HTML Pages</span> <span class="badge fe">14 JS Modules</span> <span class="badge auth">Keycloak Vendor</span> <span class="badge fe">Liquid Glass CSS</span></p>
+      <p class="lead">เนื่องจาก <b>TR-05 ห้ามใช้ JS Framework</b> (React/Vue/Angular) ทีมจึงออกแบบ Frontend ด้วย <b>Modular Vanilla JS (ES Modules)</b> แบบไม่ต้องมี Build Step — หน้านี้จะพาไล่ดูตั้งแต่ <b>Sprint 1 → Sprint 2 → Sprint 3 → Sprint 4</b> ทีละไฟล์ แล้วสรุปภาพรวมทั้งชั้น</p>
+      <p><span class="badge fe">2 HTML Pages</span> <span class="badge fe">19 JS Modules</span> <span class="badge auth">Keycloak Vendor</span> <span class="badge fe">10 Native Dialogs</span></p>
       <div class="jump-bar">
         <a href="#overview">📌 ภาพรวม Frontend</a>
         <a href="#fe-s1">1️⃣ Sprint 1 (Guest)</a>
-        <a href="#fe-s2">2️⃣ Sprint 2 (Student & Auth)</a>
+        <a href="#fe-s2">2️⃣ Sprint 2 (Student &amp; Auth)</a>
         <a href="#fe-s3">3️⃣ Sprint 3 (Lecturer, Clash, Timetable)</a>
-        <a href="#summary">🔁 สรุปวิวัฒนาการ & ทางเลือก</a>
+        <a href="#fe-s4">4️⃣ Sprint 4 (Cancel, Make-up &amp; Clash)</a>
+        <a href="#summary">🔁 สรุปวิวัฒนาการ &amp; ทางเลือก</a>
         <a href="quiz.html">📝 ทำข้อสอบ Frontend S2</a>
       </div>
     </section>
@@ -234,16 +235,42 @@ flowchart TD
       </table>
     </div>
 
+    <!-- ================= SPRINT 4 ================= -->
+    <div class="sprint-banner s4">
+      <h2 id="fe-s4">4️⃣ Sprint 4 — Cancel/Restore, Holiday Batch, Make-up &amp; Clash (PBI 13–15)</h2>
+      <p>เพิ่มมุมมองที่ 3 สำหรับอาจารย์ (<code>?view=holidays</code>), API Client ใหม่ 2 ไฟล์, Dialog ใหม่ 6 ตัว และระบบซิงก์ Cache ข้าม View/ข้ามสัปดาห์โดยไม่ยิง GET ซ้ำ (TR-06)</p>
+    </div>
+
+    <div class="grid c2">
+      <div class="card fe">
+        <h4>PBI 13: Cancel &amp; Holiday Sessions</h4>
+        <ul class="small">
+          <li><span class="file fe">js/cancellation-api.js</span> — <code>cancelSessionApi</code>, <code>restoreSessionApi</code>, <code>fetchHolidaySessions</code>, <code>batchCancelHolidaySessionsApi</code></li>
+          <li><span class="file fe">js/components/cancellation-dialogs.js</span> — คุม 3 Dialog (<code>#cancel-session-dialog</code> ตรวจ reason 1–100 ตัวอักษร ยกเว้นวันหยุด, <code>#restore-session-dialog</code>, <code>#batch-cancel-dialog</code>)</li>
+          <li><span class="file fe">js/my-schedule-main.js</span> — <code>syncCancellationAcrossViews()</code> อัปเดตทั้ง <code>sessionsCache</code> และ <code>holidaySessionsCache</code> พร้อมกัน</li>
+        </ul>
+      </div>
+      <div class="card auth">
+        <h4>PBI 14–15: Make-up, Extra Class &amp; Clash</h4>
+        <ul class="small">
+          <li><span class="file fe">js/makeup-api.js</span> — <code>addMakeupApi</code>, <code>moveMakeupApi</code>, <code>cancelMakeupApi</code></li>
+          <li><span class="file fe">js/components/makeup-dialogs.js</span> — คุม <code>#makeup-dialog</code> (Date เริ่มพรุ่งนี้, Start Time เลื่อน End Time ตาม, ใช้ min/max จาก <code>/semester</code>), <code>#cancel-makeup-dialog</code> และ <code>showMakeupClashDialog()</code> (PBI 15)</li>
+          <li><span class="file fe">js/my-schedule-main.js</span> — <code>syncMakeupAcrossWeeks()</code> อัปเดตข้ามสัปดาห์ และเมื่อเจอ <code>409 schedule-clash</code> จะเปิด <code>#makeup-clash-dialog</code> ซ้อนโดย <b>ไม่ปิด</b> <code>#makeup-dialog</code></li>
+        </ul>
+      </div>
+    </div>
+
     <!-- ================= SUMMARY & ALTERNATIVES ================= -->
     <div class="sprint-banner ov">
       <h2 id="summary">🔁 สรุปภาพรวมวิวัฒนาการ &amp; โค้ดทางเลือกที่ใช้แทนได้</h2>
-      <p>เปรียบเทียบพัฒนาการของ Frontend ตั้งแต่ Sprint 1 ถึง 3 และแนวทางที่สามารถนำไปปรับใช้หรือต่อยอดได้</p>
+      <p>เปรียบเทียบพัฒนาการของ Frontend ตั้งแต่ Sprint 1 ถึง 4 และแนวทางที่สามารถนำไปปรับใช้หรือต่อยอดได้</p>
     </div>
 
-    <div class="grid c3">
+    <div class="grid c4">
       <div class="card fe"><h4>Sprint 1 (21 บรรทัด)</h4><p class="small">1 หน้า · 1 ตาราง · 1 API · Cache ด้วย object ธรรมดา · URL แค่ <code>?yearLevel</code></p></div>
       <div class="card be"><h4>Sprint 2 (+Keycloak &amp; CRUD)</h4><p class="small">2 หน้า · 2 ตารางสัมพันธ์กัน · 3 Dialog · Optimistic local state ไม่ reload</p></div>
-      <div class="card db"><h4>Sprint 3 (Mini-SPA เต็มตัว)</h4><p class="small">2 Roles × 2 Views · <code>authFetch</code> · Clash retry · Lazy fetch + <code>Map</code> cache + <code>popstate</code></p></div>
+      <div class="card db"><h4>Sprint 3 (Mini-SPA)</h4><p class="small">2 Roles × 2 Views · <code>authFetch</code> · Clash retry · Lazy fetch + <code>Map</code> cache + <code>popstate</code></p></div>
+      <div class="card auth"><h4>Sprint 4 (Full Lecturer Tools)</h4><p class="small">3 Views (+Holiday Sessions) · 10 Dialogs · ซิงก์ Cancel/Make-up ข้าม Cache ไม่ยิง GET ซ้ำ</p></div>
     </div>
 
     <div class="callout tip"><span class="t">🎨 ธีม CSS: Apple Liquid Glass (<code>frontend/css/style.css</code>)</span>
