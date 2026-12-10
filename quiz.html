@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ข้อสอบเช็กความเข้าใจโปรเจกต์ 50 ข้อ (Sprint 1–4 + Deploy) | ITB-CSV Explained</title>
+  <title>ข้อสอบเช็กความเข้าใจโปรเจกต์ 250 ข้อ (Sprint 1–4 + Deploy) | ITB-CSV Explained</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/style.css">
@@ -13,812 +13,406 @@
   <main>
 
     <section class="hero">
-      <div class="kicker">COMPREHENSIVE EXAM PREP · SPRINT 1–4 + DEPLOY (TEAM ZAP)</div>
-      <h1>📝 ข้อสอบปรนัยเช็กความเข้าใจงานจริง 50 ข้อ</h1>
-      <p class="lead">รวมโจทย์ข้อกา 4 ตัวเลือกที่ออกแบบจาก <b>ปัญหาจริงที่ทีมเจอใน Git History</b>, <b>จุดที่ต้องแก้ไขบ่อยๆ</b> และ <b>คำถามวัดความเข้าใจทั้งระบบ (Frontend / Backend / Auth / Database / Deploy)</b> เพื่อเตรียมความพร้อมก่อนสอบ</p>
+      <div class="kicker">COMPREHENSIVE EXAM BANK · SPRINT 1–4 + DEPLOY (TEAM ZAP)</div>
+      <h1>📝 ข้อสอบปรนัยเช็กความเข้าใจงานจริง 250 ข้อ</h1>
+      <p class="lead">โจทย์ข้อกา <b>5 ตัวเลือก (A–E)</b> พร้อม <b>ข้อเลือกได้หลายตัว</b> (มีวงเล็บแจ้งท้ายโจทย์ชัดเจนทุกข้อ) และปรับสมดุลความยาวตัวเลือกไม่ให้เดาจากข้อที่ยาวที่สุดได้ — บันทึกความคืบหน้าอัตโนมัติในเบราว์เซอร์</p>
       <p>
-        <span class="badge warn">🔥 ปัญหาจริงที่เจอ &amp; แก้บ่อย (12)</span>
-        <span class="badge fe">🎨 Frontend (8)</span>
-        <span class="badge be">⚙️ Backend &amp; API (10)</span>
-        <span class="badge auth">🔐 Auth &amp; Security (6)</span>
-        <span class="badge db">🗄️ Database (6)</span>
-        <span class="badge infra">🚀 Deploy &amp; Docker (8)</span>
+        <span class="badge warn">🔥 ปัญหาจริง &amp; แก้บ่อย (100)</span>
+        <span class="badge fe">🎨 Frontend (30)</span>
+        <span class="badge be">⚙️ Backend &amp; API (30)</span>
+        <span class="badge auth">🔐 Auth &amp; Security (30)</span>
+        <span class="badge db">🗄️ Database (30)</span>
+        <span class="badge infra">🚀 Deploy &amp; Docker (30)</span>
+        <span class="badge">☑️ เลือกหลายข้อ (50)</span>
       </p>
     </section>
 
     <div class="quiz-bar">
-      <strong id="q-score">ตอบแล้ว 0 / 50 · ถูก 0 ข้อ</strong>
+      <strong id="q-score">ตอบแล้ว 0 / 250 · ถูก 0 ข้อ</strong>
       <div class="quiz-progress"><div id="q-bar"></div></div>
       <button type="button" class="btn" id="q-shuffle">🔀 สลับลำดับข้อ</button>
-      <button type="button" class="btn" id="q-reveal">👀 เฉลยทั้งหมด</button>
-      <button type="button" class="btn primary" id="q-reset">🔄 ทำใหม่</button>
+      <button type="button" class="btn" id="q-reveal">👀 เฉลยหมวดนี้</button>
+      <button type="button" class="btn primary" id="q-reset">🔄 ทำใหม่ทั้งหมด</button>
     </div>
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px" id="q-filters">
-      <button type="button" class="btn primary" data-cat="all">ทั้งหมด (50)</button>
-      <button type="button" class="btn" data-cat="issues">🔥 ปัญหาที่เจอ &amp; แก้บ่อย (12)</button>
-      <button type="button" class="btn" data-cat="fe">🎨 Frontend (8)</button>
-      <button type="button" class="btn" data-cat="be">⚙️ Backend &amp; API (10)</button>
-      <button type="button" class="btn" data-cat="auth">🔐 Auth &amp; Security (6)</button>
-      <button type="button" class="btn" data-cat="db">🗄️ Database (6)</button>
-      <button type="button" class="btn" data-cat="deploy">🚀 Deploy &amp; Docker (8)</button>
-      <button type="button" class="btn" data-cat="wrong-only">❌ เฉพาะข้อที่ตอบผิด</button>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px" id="q-filters">
+      <button type="button" class="btn primary" data-cat="all">ทั้งหมด (250)</button>
+      <button type="button" class="btn" data-cat="issues">🔥 ปัญหาจริง &amp; แก้บ่อย (100)</button>
+      <button type="button" class="btn" data-cat="fe">🎨 Frontend (30)</button>
+      <button type="button" class="btn" data-cat="be">⚙️ Backend &amp; API (30)</button>
+      <button type="button" class="btn" data-cat="auth">🔐 Auth &amp; Security (30)</button>
+      <button type="button" class="btn" data-cat="db">🗄️ Database (30)</button>
+      <button type="button" class="btn" data-cat="deploy">🚀 Deploy &amp; Docker (30)</button>
+      <button type="button" class="btn" data-cat="multi-only">☑️ เลือกหลายข้อ (50)</button>
+      <button type="button" class="btn" data-cat="unanswered">⬜ ยังไม่ตอบ</button>
+      <button type="button" class="btn" data-cat="wrong-only">❌ ตอบผิด</button>
     </div>
+
+    <input type="search" id="q-search" class="fm-search" placeholder="🔍 ค้นหาโจทย์ด้วยคำสำคัญ เช่น PBI 15, 409, Nginx, Prisma, TR-06, X-Today, Esc...">
+    <div id="q-visible-meta" style="font-size:13.5px;color:var(--muted);margin:-2px 0 12px"></div>
 
     <div id="quiz-root"></div>
 
   </main>
 </div>
 <script type="module" src="assets/app.js"></script>
-<script>
-(() => {
+<script type="module">
+  import { ISSUES_1 } from './assets/quiz/issues-1.js';
+  import { ISSUES_2 } from './assets/quiz/issues-2.js';
+  import { FE_QUESTIONS } from './assets/quiz/fe.js';
+  import { BE_QUESTIONS } from './assets/quiz/be.js';
+  import { AUTH_QUESTIONS } from './assets/quiz/auth.js';
+  import { DB_QUESTIONS } from './assets/quiz/db.js';
+  import { DEPLOY_QUESTIONS } from './assets/quiz/deploy.js';
+
+  const STORAGE_KEY = 'itbcsv-quiz-v2';
+  const LABELS = ['A', 'B', 'C', 'D', 'E'];
+
   const CAT_BADGE = {
-    issues: { cls: 'warn', label: '🔥 ปัญหาจริง / แก้บ่อย' },
-    fe:     { cls: 'fe',   label: '🎨 Frontend' },
-    be:     { cls: 'be',   label: '⚙️ Backend' },
-    auth:   { cls: 'auth', label: '🔐 Auth' },
-    db:     { cls: 'db',   label: '🗄️ Database' },
-    deploy: { cls: 'infra',label: '🚀 Deploy' },
+    issues: { cls: 'warn',  label: '🔥 ปัญหาจริง / แก้บ่อย' },
+    fe:     { cls: 'fe',    label: '🎨 Frontend' },
+    be:     { cls: 'be',    label: '⚙️ Backend' },
+    auth:   { cls: 'auth',  label: '🔐 Auth' },
+    db:     { cls: 'db',    label: '🗄️ Database' },
+    deploy: { cls: 'infra', label: '🚀 Deploy' },
   };
 
   const BASE_QUESTIONS = [
-    // ==================== 1. ISSUES & FREQUENT FIXES (12) ====================
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 7f79a8e', file: 'frontend/js/*-api.js',
-      q: 'ตอนรัน Playwright โหมด --project=ui บน localhost:5173 ทีมเคยเจอปัญหาเทส stub API ไม่ทำงานและตก TC-TR-1 เกิดจากสาเหตุใด?',
-      opts: [
-        'ในไฟล์ API เดิมเช็ก window.location.port === "5173" แล้วยิงตรงไป http://localhost:3000 ทำให้ตัว stub ของ Playwright ที่ดักเฉพาะ origin เดียวกัน (./api/v1) จับ request ไม่ได้',
-        'พอร์ต 5173 ไม่รองรับคำสั่ง fetch() ของ JavaScript',
-        'Keycloak บล็อกไม่ให้เข้าผ่านพอร์ต 5173',
-        'MySQL ไม่เปิดพอร์ต 5173 ให้ Frontend เชื่อมต่อ'
-      ],
-      ans: 0,
-      exp: 'Playwright <code>--project=ui</code> รันเว็บที่ <code>localhost:5173</code> และดัก stub เฉพาะ path <code>./api/v1/...</code> บน origin เดียวกัน ทีมจึงแก้ <code>isLocalDev</code> ให้ยิงตรง <code>localhost:3000</code> เฉพาะ Live Server พอร์ต <code>5500</code> เท่านั้น!'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Sprint 1', file: 'frontend/js/api.js',
-      q: 'ถ้าเขียน const data = response.json() โดยลืมใส่ await ข้างหน้า แล้วนำ data ไปเก็บใน allSchedulesCache จะเกิดปัญหาอะไรเมื่อกดปุ่มเปลี่ยนชั้นปี?',
-      opts: [
-        'หน้าเว็บจะรีโหลดตัวเองอัตโนมัติ',
-        'allSchedulesCache จะเก็บ Promise แทนที่จะเป็น Array พอเรียก allSchedulesCache.filter(...) จะพังด้วย TypeError ทันที',
-        'Backend จะตอบกลับเป็น 400 Bad Request',
-        'ข้อมูลจะแสดงซ้ำสองรอบในตาราง'
-      ],
-      ans: 1,
-      exp: '<code>response.json()</code> คืนค่าเป็น <code>Promise</code> ถ้าไม่ใส่ <code>await</code> ตัวแปร <code>data</code> จะไม่ใช่ Array ทำให้ <code>.filter()</code> พังทันทีตอนกดเปลี่ยนชั้นปี'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Dialog Esc', file: 'frontend/index.html + modal.js',
-      q: 'ใน Error Dialog (PBI 1) และ Session Dialog (PBI 10) ทำไมต้องใส่ทั้ง closedby="none" บนแท็ก <dialog> และดัก event cancel ด้วย e.preventDefault()?',
-      opts: [
-        'เพื่อให้กดปุ่ม Esc แล้วปิด Dialog ได้เร็วขึ้น',
-        'เพราะ Chrome รุ่นใหม่มีกลไก Close Watcher ที่ถ้าผู้ใช้กด Esc ครั้งที่ 2 จะบังคับปิด <dialog> แม้จะ preventDefault() ไปแล้ว การใส่ closedby="none" จึงกันไม่ให้ปิดเด็ดขาด',
-        'เพราะ <dialog> ไม่สามารถแสดงข้อความภาษาอังกฤษได้ถ้าไม่มี closedby="none"',
-        'เพื่อให้เบราว์เซอร์ยิง API ซ้ำอัตโนมัติทุกครั้งที่กด Esc'
-      ],
-      ans: 1,
-      exp: 'Playwright กด <code>Escape</code> 2 ครั้งติดกันใน <code>expectErrorDialog()</code>! ถ้าไม่มี <code>closedby="none"</code> Chrome จะยอมปิดกล่องในครั้งที่ 2 ทำให้ตกเทสทันที'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 7801f30 / 950f857', file: 'frontend/js/my-schedule-main.js',
-      q: 'เมื่อนักศึกษากด Select หรือ Remove แล้วเกิด 409 / 404 (ข้อมูลค้างไม่ตรงกับอีกแท็บ) แล้วผู้ใช้กดปุ่ม Esc แทนการกดปุ่ม OK บน Message Dialog ต้องเกิดอะไรขึ้น?',
-      opts: [
-        'ปิด Dialog เฉยๆ ไม่ต้องทำอะไรต่อ',
-        'ต้องเรียก refreshSelections() โหลด selections ใหม่มาอัปเดตตารางให้ตรงกับสถานะจริงด้วย ไม่ใช่ทำแค่ตอนกด OK',
-        'บังคับ Sign Out ออกจาก Keycloak ทันที',
-        'สั่ง window.location.reload() รีโหลดทั้งหน้า'
-      ],
-      ans: 1,
-      exp: 'นี่คือบั๊กที่ทีมต้องแก้จริงใน Sprint 2: ตอนแรกผูก <code>refreshSelections</code> ไว้แค่ปุ่ม OK พอเทสกด <code>Esc</code> ตารางเลยไม่อัปเดต ทีมจึงส่ง <code>refreshSelections</code> เป็น <code>onCancel</code> handler ของ <code>showMessageDialog</code> ด้วย!'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 950f857', file: 'backend/src/repositories/selection.repository.js',
-      q: 'ใน Sprint 2 ทำไมทีมต้องแก้ selection.repository.js ให้บันทึก created_at / updated_at ด้วย UTC_TIMESTAMP(3) ผ่าน SQL แทนการส่ง new Date() จาก Node.js?',
-      opts: [
-        'เพราะ Node.js ไม่มีคลาส Date',
-        'เพื่อให้เวลาที่บันทึกตรงกับนาฬิกาของ MySQL แบบ UTC ที่มีความละเอียดระดับมิลลิวินาที และเวลาอัปเดต (PUT) คงค่า created_at เดิมไว้เปลี่ยนเฉพาะ updated_at',
-        'เพราะ Prisma ไม่รองรับชนิดข้อมูล DateTime',
-        'เพื่อเปลี่ยนโซนเวลาในฐานข้อมูลเป็นเวลาท้องถิ่นของเครื่องผู้ใช้'
-      ],
-      ans: 1,
-      exp: 'สเปก PBI 5–7 บังคับให้ <code>createdAt</code> / <code>updatedAt</code> อ้างอิงเวลาของ MySQL และตอน Change section ห้ามเปลี่ยน <code>createdAt</code> การใช้ <code>UTC_TIMESTAMP(3)</code> จึงแก้ปัญหาเวลาคลาดเคลื่อนระหว่างเครื่อง app กับ DB ได้เด็ดขาด'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit e24cf7d', file: 'frontend/js/my-schedule-main.js',
-      q: 'ทีมเคยเจอปัญหาในหน้า My Schedule ว่าป้ายโปรไฟล์ "Year 2 · Group A" โผล่ขึ้นมาก่อนที่ตารางจะโหลดเสร็จ (หรือโผล่แม้ตอน API ตารางพัง) แก้ปัญหานี้อย่างไร?',
-      opts: [
-        'ย้ายการเรียก renderStudentHeader(user.name, studentProfile) ไปทำหลังจากโหลด schedules และ selections สำเร็จและวาดตารางเสร็จแล้ว',
-        'ซ่อนชื่อผู้ใช้และปุ่ม Sign Out ไว้จนกว่าจะกดปุ่ม Select',
-        'คำนวณ Year และ Group เองบน Frontend โดยไม่เรียก Backend',
-        'ลบป้าย student-profile ออกจาก HTML'
-      ],
-      ans: 0,
-      exp: 'ใน <code>showCoursesView()</code> เราโหลด <code>profile</code>, <code>yearSchedules</code>, <code>studentSelections</code> ให้ครบและวาดตารางก่อน แล้วค่อยแสดงป้าย <code>Year n · Group g</code> เพื่อไม่ให้หน้าเว็บแสดงข้อมูลค้างครึ่งๆ กลางๆ เมื่อเกิด error'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 0b59948', file: 'backend/src/repositories/cancellation.repository.js',
-      q: 'ใน Sprint 4 (Release 4.1.0) ตอนที่อาจารย์กด Restore คาบเรียนที่เคยถูกยกเลิก (PATCH .../cancellation) ทีมต้องแก้บั๊กเรื่องฟิลด์ reason อย่างไร?',
-      opts: [
-        'เก็บข้อความ reason เดิมที่เคยยกเลิกค้างไว้เสมอ',
-        'ต้องล้างค่า reason เป็น null เมื่อเปลี่ยนสถานะเป็น RESTORED',
-        'บังคับให้อาจารย์กรอก reason ใหม่ตอนกด Restore',
-        'ลบแถวในตาราง session_cancellations ทิ้งไปเลย'
-      ],
-      ans: 1,
-      exp: 'ตามสเปก Release 4.1.0 เมื่อ Restore คาบเรียน ต้องอัปเดต <code>status = "RESTORED"</code> พร้อมล้าง <code>reason = null</code> (และไม่ลบแถวทิ้ง เพื่อให้ Note แสดงได้ว่า <code>Restored on dd/mm/yyyy HH:MM</code>)'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 9f7a66d', file: 'backend/src/services/year-level.service.js',
-      q: 'ตอนกรองตารางเรียนของชั้นปีด้วย studentGroup (เช่น ?studentGroup=A) ข้อผิดพลาดที่เจอบ่อยที่สุดคืออะไร?',
-      opts: [
-        'เผลอกรองเอาเฉพาะแถวที่ studentGroup === "A" จนวิชาที่ studentGroup เป็น null (เช่น INT504 หรือวิชาเลือกที่เรียนรวมกัน) หายไปจากตารางหมด!',
-        'เผลอกรองตามชื่ออาจารย์แทนชั้นปี',
-        'ลืมเรียงลำดับตามชื่อห้องเรียน',
-        'ส่งคอลัมน์ password ของนักศึกษากลับไปด้วย'
-      ],
-      ans: 0,
-      exp: 'วิชาที่ <code>studentGroup === null</code> คือวิชาที่เปิดให้ทั้ง Group A และ Group B (เช่น <code>INT504</code> และวิชาเลือก) ดังนั้นเงื่อนไขกรองต้องเก็บทั้ง <code>item.studentGroup === null || item.studentGroup === studentGroup</code> เสมอ!'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Sprint 2 Infra', file: 'frontend/serve.json',
-      q: 'ตอนรันเทส Frontend บนเครื่องด้วย npx serve ที่พอร์ต 5173 ทำไมทีมต้องเพิ่มไฟล์ frontend/serve.json ที่มี { "cleanUrls": false }?',
-      opts: [
-        'เพื่อให้ npx serve รันบน HTTPS ได้',
-        'เพราะค่าเริ่มต้นของ npx serve จะตัด .html ออกจาก URL (my-schedule.html → /my-schedule) ทำให้ Redirect URI ของ Keycloak และ Playwright หาหน้าไม่ตรง',
-        'เพื่อปิด CORS บนเครื่องตัวเอง',
-        'เพื่อย่อขนาดไฟล์ CSS อัตโนมัติ'
-      ],
-      ans: 1,
-      exp: '<code>cleanUrls: true</code> (ค่า default ของ <code>serve</code>) จะยิง 301 ตัด <code>.html</code> ทิ้ง ทำให้ redirect จาก Keycloak วนลูปหรือพัง การตั้ง <code>"cleanUrls": false</code> แก้ปัญหานี้ทันที'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 588379a', file: 'frontend/css/style.css',
-      q: 'ทีมเคยเจอปัญหาหน้าเว็บกระตุก (Scroll Lag) ตอนแต่งธีม Liquid Glass ใน style.css เกิดจากสาเหตุใดและแก้อย่างไร?',
-      opts: [
-        'ใส่ backdrop-filter: blur() ซ้อนทับกันหลายชั้นมากเกินไปบนทุกแถว/ปุ่มในตาราง จึงปรับลดการใช้ blur เฉพาะจุดสำคัญ (เช่น topbar/dialog/segmented rail) และตัดออกจากปุ่มในตาราง',
-        'ใช้แท็ก <table> แทน <div> ทำให้เบราว์เซอร์ช้า',
-        'ใส่จำนวนแถวตารางเกิน 10 แถว',
-        'ใช้ตัวอักษรภาษาไทยใน CSS'
-      ],
-      ans: 0,
-      exp: '<code>backdrop-filter: blur()</code> กินพลัง GPU สูงมากถ้าใส่บนทุกปุ่มในตารางหลายสิบแถว การตัดออกจาก <code>td button</code> และใช้ <code>contain: layout style</code> ทำให้เลื่อนหน้าจอลื่นขึ้นมากโดยไม่กระทบ UI Contract'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Sprint 1', file: 'frontend/js/components/table-renderer.js',
-      q: 'ข้อผิดพลาดยอดฮิตตอนแสดงคอลัมน์ Group หรือ Remarks ที่ Backend ส่งค่า null กลับมาคืออะไร?',
-      opts: [
-        'เผลอแสดงคำว่า "null" หรือ "-" ในช่อง <td> ทั้งที่ UI Contract กำหนดว่าถ้าไม่มีค่าต้องเป็นช่องว่างเปล่า ("")',
-        'ต้องซ่อนคอลัมน์นั้นออกจากหัวตาราง <thead>',
-        'ต้องลบแถวนั้นออกจากตารางทั้งหมด',
-        'ต้องเปิด Error Dialog แจ้งผู้ใช้ทันที'
-      ],
-      ans: 0,
-      exp: 'สเปกหน้า Guest และ My Schedule ระบุชัดเจนว่า “A missing value is an empty cell” จึงต้องเขียน <code>item.studentGroup || ""</code> และ <code>item.remarks || ""</code> ทุกครั้ง'
-    },
-    {
-      cat: 'issues', tag: 'Bug จริง · Commit 611c856 / 0fb15d2', file: '.github/workflows/ci.yml',
-      q: 'ตอนทำ GitHub Actions CI ทำไมทีมต้องเพิ่มขั้นตอนรอ MySQL พอร์ต 3306 ให้เปิดก่อนรัน init.sql และต้องส่ง DATABASE_URL ตอนรัน npx prisma validate?',
-      opts: [
-        'เพราะ MySQL container อาจยังบูตไม่เสร็จตอน step ถัดไปเริ่มทำงาน (เกิด Connection Refused) และ Prisma schema อ่าน env("DATABASE_URL") จึงต้องมีตัวแปรนี้ตอน validate',
-        'เพราะ GitHub Actions ไม่รองรับ MySQL เวอร์ชัน 8',
-        'เพราะ npx prisma validate จะลบตารางในฐานข้อมูลทิ้งทั้งหมด',
-        'เพราะพอร์ต 3306 ถูกใช้โดย Nginx'
-      ],
-      ans: 0,
-      exp: 'Race condition ตอนรอ DB container พร้อมเป็นปัญหาคลาสสิกทั้งใน CI และบน VM (บน VM เราแก้ด้วย <code>healthcheck</code> + <code>depends_on: condition: service_healthy</code> ใน <code>compose.yaml</code>!)'
-    },
+    ...ISSUES_1,
+    ...ISSUES_2,
+    ...FE_QUESTIONS,
+    ...BE_QUESTIONS,
+    ...AUTH_QUESTIONS,
+    ...DB_QUESTIONS,
+    ...DEPLOY_QUESTIONS,
+  ].map((item, idx) => ({
+    ...item,
+    id: idx + 1,
+    multi: Boolean(item.multi),
+    origAns: item.multi ? [...item.ans].sort((a, b) => a - b) : item.ans,
+  }));
 
-    // ==================== 2. FRONTEND UNDERSTANDING (8) ====================
-    {
-      cat: 'fe', tag: 'TR-06 · Caching', file: 'frontend/js/api.js',
-      q: 'ตามกฎ TR-06 (No unnecessary reloads or fetches) ถ้าผู้ใช้เปิดหน้าแรก index.html (โหลด All ครบแล้ว) แล้วคลิกปุ่ม Year 2 → Year 3 → All หน้าเว็บต้องยิง fetch() เพิ่มกี่ครั้ง?',
-      opts: [
-        '3 ครั้ง (ยิงใหม่ทุกครั้งที่กดปุ่ม)',
-        '2 ครั้ง (ยิงเฉพาะ Year 2 และ Year 3)',
-        '0 ครั้ง — เพราะมีข้อมูลครบทุกชั้นปีอยู่ใน allSchedulesCache แล้ว แค่ใช้ .filter() กรองในหน่วยความจำ',
-        '1 ครั้ง ตอนกดกลับมาที่ All'
-      ],
-      ans: 2,
-      exp: 'เมื่อโหลด <code>All</code> มาเก็บใน <code>allSchedulesCache</code> แล้ว การสลับไปดูชั้นปีใดก็ตามต้องกรองด้วย <code>.filter(item =&gt; item.course.yearLevel === Number(yearLevel))</code> ทันทีโดยไม่ยิง API ซ้ำ!'
-    },
-    {
-      cat: 'fe', tag: 'TR-01 · Relative Path', file: 'frontend/js/*-api.js',
-      q: 'ทำไมโค้ด Frontend ทุกไฟล์ต้องเรียก API ด้วย Relative Path ว่า ./api/v1/... แทนการเขียน /api/v1/... (มี / นำหน้า)?',
-      opts: [
-        'เพราะ /api/v1/... ใช้ได้เฉพาะกับ HTTP Method POST',
-        'เพราะบนเซิร์ฟเวอร์จริงเว็บอยู่ใต้ subfolder /intproj26/<TEAM-PATH>/ ถ้าใส่ / นำหน้าจะหลุดไป root โดเมน bscit.sit.kmutt.ac.th/api/v1/... ซึ่งตอบ 404 ทันที',
-        'เพราะเบราว์เซอร์ห้ามใส่เครื่องหมาย / หน้าสุดใน fetch()',
-        'เพื่อให้ข้าม Reverse Proxy ไปคุยกับ MySQL โดยตรง'
-      ],
-      ans: 1,
-      exp: 'Relative Path <code>./api/v1/...</code> จะอ้างอิงจาก path ปัจจุบันโดยอัตโนมัติ ทำให้โค้ดชุดเดียวกันทำงานได้ทั้งบน <code>https://bscit.sit.kmutt.ac.th/intproj26/&lt;TEAM-PATH&gt;/</code> และ <code>http://localhost:5173/</code>'
-    },
-    {
-      cat: 'fe', tag: 'PBI 2 & PBI 9 · History API', file: 'frontend/js/components/filter.js',
-      q: 'ความแตกต่างระหว่าง history.pushState() (ตอนกดปุ่ม Year 2) กับ history.replaceState() (ตอนลบ ?yearLevel=7 ที่ผิดทิ้งใน PBI 9) คืออะไร?',
-      opts: [
-        'pushState จะรีโหลดหน้าเว็บ ส่วน replaceState ไม่รีโหลด',
-        'pushState เพิ่มรายการใหม่ในประวัติ Back/Forward ของเบราว์เซอร์ ส่วน replaceState แก้ทับ URL ปัจจุบันโดยไม่สร้างประวัติขยะ (กด Back จะไม่ย้อนกลับไปเจอ ?yearLevel=7)',
-        'replaceState ใช้ได้เฉพาะกับหน้าที่ Login แล้วเท่านั้น',
-        'ทั้งสองคำสั่งทำงานเหมือนกันทุกประการ'
-      ],
-      ans: 1,
-      exp: 'เวลาแก้ไข URL ที่ผิด (<code>?yearLevel=7</code> หรือ <code>?view=grid</code>) ต้องใช้ <code>replaceState</code> เพื่อไม่ให้ URL ผิดค้างอยู่ในประวัติ Back ของผู้ใช้ และทั้งคู่ไม่รีโหลดหน้าเว็บ!'
-    },
-    {
-      cat: 'fe', tag: 'Security & DOM', file: 'frontend/js/components/*-renderer.js',
-      q: 'ทำไมทุกไฟล์ Renderer ของทีมจึงสร้างแถวตารางด้วย document.createElement() และใส่ข้อความด้วย .textContent แทนการต่อ String HTML แล้วยัดลง .innerHTML?',
-      opts: [
-        'เพราะ .innerHTML ใช้กับแท็ก <tr> ไม่ได้',
-        'ช่วยป้องกันช่องโหว่ XSS (ข้อความใน remarks/reason จะไม่ถูกตีความเป็นโค้ด HTML/Script) และผูก Event Listener กับปุ่มแต่ละแถวได้ตรงๆ',
-        'เพราะเบราว์เซอร์สั่งห้ามใช้ .innerHTML ใน ES Modules',
-        'เพื่อให้ CSS ของธีม Dark Mode ทำงานได้'
-      ],
-      ans: 1,
-      exp: 'การใช้ <code>textContent</code> ถือว่าข้อความทุกตัวเป็น plain text เสมอ (ปลอดภัยจาก XSS 100%) เช่น ถ้าอาจารย์พิมพ์ <code>&lt;img src=x onerror=...&gt;</code> ใน Reason ก็จะแสดงเป็นตัวหนังสือธรรมดาไม่รันสคริปต์'
-    },
-    {
-      cat: 'fe', tag: 'PBI 13–14 · Cache Sync', file: 'frontend/js/my-schedule-main.js',
-      q: 'หลังอาจารย์กด Cancel Session หรือ Move Make-up (ย้ายข้ามสัปดาห์) แล้ว Backend ตอบ 200 OK หน้าเว็บอัปเดตข้อมูลบนจออย่างไรให้ผ่านกฎ TR-06?',
-      opts: [
-        'ยิง GET /sessions ของสัปดาห์นั้นและหน้า Holiday Sessions ใหม่ทันทีทุกครั้ง',
-        'เอา Object ผลลัพธ์ที่ได้จาก 200 OK ไปอัปเดตใน sessionsCache และ holidaySessionsCache ผ่าน syncCancellationAcrossViews() / syncMakeupAcrossWeeks() แล้ว re-render ทันทีโดยไม่ยิง GET ซ้ำ',
-        'สั่ง window.location.reload() เพื่อโหลดข้อมูลใหม่ทั้งหมด',
-        'ลบ cache ทั้งหมดแล้วรอให้ผู้ใช้กดเปลี่ยนสัปดาห์เอง'
-      ],
-      ans: 1,
-      exp: 'กฎ TR-06 และ PBI 13–14 ห้ามยิง GET ซ้ำหลังการแก้ไขที่สำเร็จ (200/201) หน้าเว็บต้องใช้ข้อมูลจาก response มาอัปเดตทุก cache ที่เกี่ยวข้อง (รวมถึงย้ายแถว Make-up ข้ามสัปดาห์ใน <code>sessionsCache</code>)'
-    },
-    {
-      cat: 'fe', tag: 'PBI 14 · Make-up Dialog UX', file: 'frontend/js/components/makeup-dialogs.js',
-      q: 'ในหน้าต่าง #makeup-dialog ค่าขอบเขตวันเปิด-ปิดเทอม, วันสอบ และช่วงเวลาเรียน (08:00–21:00) มาจากไหน และเกิดอะไรขึ้นเมื่อผู้ใช้เปลี่ยน Start Time?',
-      opts: [
-        'Hardcode ค่าตายตัวไว้ในไฟล์ HTML และต้องพิมพ์ End Time ใหม่เองทุกครั้ง',
-        'ดึงจาก GET /api/v1/semester (เก็บใน semesterCache) และเมื่อเปลี่ยน Start Time ตัว End Time จะเลื่อนตามอัตโนมัติโดยคงความยาวคาบ (lengthMin) ไว้',
-        'ดึงจาก Keycloak Token และล็อก End Time ไว้ที่ 17:00 เสมอ',
-        'คำนวณจากจำนวนแถวในตารางสอน'
-      ],
-      ans: 1,
-      exp: '<code>getMakeupLimits(semester)</code> อ่าน <code>startDate</code>, <code>endDate</code>, <code>classTimeStart</code>, <code>classTimeEnd</code>, <code>examPeriods</code> จาก <code>GET /api/v1/semester</code> และเมื่อแก้ Start Time จะคำนวณ <code>minutesToTime(start + lengthMin)</code> ให้ทันที'
-    },
-    {
-      cat: 'fe', tag: 'PBI 15 · Make-up Clash Dialog', file: 'frontend/js/components/makeup-dialogs.js',
-      q: 'เมื่ออาจารย์กด Save ใน #makeup-dialog แล้ว Backend ตอบ 409 schedule-clash หน้าเว็บเปิด #makeup-clash-dialog ขึ้นมา ถ้าอาจารย์กด Cancel หรือ Esc ต้องเกิดอะไรขึ้น?',
-      opts: [
-        'ปิดทั้ง #makeup-clash-dialog และ #makeup-dialog ทิ้งทั้งหมด',
-        'ปิดเฉพาะ #makeup-clash-dialog โดยที่ #makeup-dialog ด้านหลังยังคงเปิดอยู่พร้อมค่าที่พิมพ์ไว้ครบ และไม่ยิง request ใดๆ',
-        'ยิง POST .../makeups ซ้ำพร้อม acceptClash: false',
-        'รีเซ็ตฟอร์มใน #makeup-dialog ให้กลับเป็นค่าว่าง'
-      ],
-      ans: 1,
-      exp: 'สเปก PBI 15 (TC-PBI15-6) ตรวจเป๊ะเลยว่าเมื่อกด <b>Cancel</b> หรือ <b>Esc</b> หน้าต่าง Make-up ต้องยังเปิดค้างอยู่พร้อมค่าที่พิมพ์ไว้ เพื่อให้อาจารย์แก้เวลาใหม่ได้ทันทีโดยไม่ต้องกรอกใหม่!'
-    },
-    {
-      cat: 'fe', tag: 'PBI 3 · MPA Architecture', file: 'frontend/index.html vs my-schedule.html',
-      q: 'ทำไมระบบจึงแยกหน้าเว็บเป็น 2 ไฟล์ (index.html สำหรับ Guest และ my-schedule.html สำหรับ Student/Lecturer) แทนที่จะโหลด keycloak.js ตั้งแต่หน้าแรก?',
-      opts: [
-        'เพราะ TR-04 และ TC-TR-1 กำหนดว่าฟีเจอร์ Guest ไม่ต้อง Sign-in และหน้าแรกห้ามยิง request ไปยัง Keycloak หรือโดเมนภายนอกใดๆ',
-        'เพราะเบราว์เซอร์ไม่ยอมให้ 1 ไฟล์ HTML มีตารางมากกว่า 1 ตาราง',
-        'เพราะ Keycloak ไม่รองรับไฟล์ชื่อ index.html',
-        'เพื่อแยกให้ไฟล์ CSS ใช้งานคนละไฟล์กัน'
-      ],
-      ans: 0,
-      exp: 'การแยก <code>index.html</code> ไม่แตะ Keycloak ทำให้ Guest เข้าดูตารางเรียนได้เร็วและผ่านด่าน Gate check (TC-TR-1) ที่ตรวจว่าหน้าแรกไม่มีการติดต่อไปยัง external origin'
-    },
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
 
-    // ==================== 3. BACKEND & API UNDERSTANDING (10) ====================
-    {
-      cat: 'be', tag: 'Architecture', file: 'backend/src/*',
-      q: 'ใน 5-Layer Architecture ของ Backend (Routes → Middleware → Controller → Service → Repository) หน้าที่ของ Service Layer คืออะไร และทำไมไม่เขียนทุกอย่างรวมใน Controller?',
-      opts: [
-        'Service ทำหน้าที่จัดการ HTTP Status Code และส่ง res.json() โดยตรง',
-        'Service เก็บ Business Logic (เช่น กฎ fixed vs option, ถอดรหัสนศ., ตรวจเวลาชน, กฎเวลาเริ่มคาบ) แยกออกจาก HTTP และ DB ทำให้ reuse ข้ามหลาย endpoint ได้ง่าย (เช่น year-level.service ถูกเรียกใช้ซ้ำหลายที่)',
-        'Service มีหน้าที่เขียน SQL CREATE TABLE เท่านั้น',
-        'Service ใช้สำหรับเสิร์ฟไฟล์ HTML และ CSS'
-      ],
-      ans: 1,
-      exp: 'การแยก Business Logic ไว้ใน Service ทำให้ Controller สะอาด (แค่แกะ <code>req</code> / ส่ง <code>res</code>) และ Service หนึ่งสามารถเรียกใช้ Service อื่นซ้ำได้ เช่น <code>selection.service</code> และ <code>student.service</code> ต่างก็เรียกใช้ <code>year-level.service</code>'
-    },
-    {
-      cat: 'be', tag: 'PBI 1 · Sorting & Security', file: 'backend/src/utils/schedule.formatter.js + sorter.js',
-      q: 'ข้อใดคือลำดับการเรียงตารางเรียน 6 ขั้นของ PBI 1 และเหตุใด GET /api/v1/schedules จึงต้องตัดฟิลด์ room ออก?',
-      opts: [
-        'เรียงตาม code → title → section → id; ตัด room ออกเพราะใน DB ไม่มีคอลัมน์ room',
-        'เรียงตาม yearLevel → course.id → section → day (จันทร์ก่อน) → startTime → schedule.id; ตัด room ออกเพราะ endpoint นี้เป็น Public สำหรับ Guest ห้ามเปิดเผยห้องเรียน',
-        'เรียงตาม id น้อยไปมากอย่างเดียว; ตัด room ออกเพราะ Frontend วาดไม่พอ',
-        'เรียงตามวันอาทิตย์ก่อน → เวลาเลิกเรียน → code; ตัด room ออกเฉพาะวิชา ELECTIVE'
-      ],
-      ans: 1,
-      exp: 'ลำดับ PBI 1 ใช้ <code>course.id</code> (ตามลำดับหลักสูตร BSc.IT มาก่อน) ไม่ใช่เรียงตามตัวอักษร <code>code</code>! ส่วน <code>room</code> เก็บใน DB แต่เปิดเผยเฉพาะใน endpoint ที่ล็อกอินแล้ว (<code>year-levels</code>, <code>lecturers</code>, <code>sessions</code>)'
-    },
-    {
-      cat: 'be', tag: 'PBI 4 · Fixed vs Option', file: 'backend/src/services/year-level.service.js',
-      q: 'กฎของ Backend ในการกำหนดว่าตารางเรียนแถวใดเป็น fixed: true (วิชาบังคับขึ้น My Schedule อัตโนมัติ) คือข้อใด?',
-      opts: [
-        'ทุกวิชาที่เปิดสอนในวันจันทร์ถึงวันพุธ',
-        'วิชาประเภท CORE ที่มี studentGroup (A หรือ B) หรือวิชา CORE ที่ไม่ระบุกลุ่มแต่ทั้งวิชามีแค่ 1 section เดียว (เช่น INT504) ส่วนวิชา ELECTIVE เป็น fixed: false เสมอ',
-        'เฉพาะวิชาที่รหัสขึ้นต้นด้วย INT เท่านั้น',
-        'ทุกวิชาที่มีจำนวนชั่วโมงเรียนมากกว่า 3 ชั่วโมง'
-      ],
-      ans: 1,
-      exp: 'ตัวอย่างชัดเจน: <code>INT504</code> เป็น CORE ไม่มีกลุ่มและมีแค่ Section 1 จึงเป็น <code>fixed: true</code> ส่วน <code>GEN121</code> (CORE หลาย section ไม่มีกลุ่ม) และ <code>ELECTIVE</code> ทุกตัวเป็น <code>fixed: false</code> ให้นักศึกษาเลือกเองใน Courses to Choose'
-    },
-    {
-      cat: 'be', tag: 'PBI 9 · Error Order', file: 'backend/src/routes/student.routes.js',
-      q: 'ลำดับการตรวจสอบ Error ตามมาตรฐาน PBI 9 คือข้อใด และทำไมใน routes จึงต้องวาง express.json() / parseJsonBody ไว้ “หลัง” Auth Middleware (401/403)?',
-      opts: [
-        '400 → 404 → 409 → 401 → 403 เพื่อให้เช็ก JSON ก่อนเช็ก Token',
-        '401 → 403 → 400 → 404 → 409 (“Check first what needs no data”) — ถ้าคนไม่มี Token หรือส่ง Token ผิดคนแต่แนบ JSON พังมา ต้องตอบ 401/403 ก่อน ไม่ใช่ให้ express.json() ชิงตอบ 400 ไปก่อน',
-        '404 → 400 → 401 → 403 → 409 เพื่อให้รู้ก่อนว่ามีข้อมูลใน DB ไหม',
-        'ลำดับใดก็ได้ ขอแค่ส่ง JSON กลับมา'
-      ],
-      ans: 1,
-      exp: 'ถ้าวาง <code>express.json()</code> ไว้บนสุดใน <code>app.js</code> แล้วมีคนยิง JSON พังโดยไม่แนบ Token ระบบจะตอบ <code>400</code> แทน <code>401</code> ซึ่งผิดกฎลำดับ <code>401 → 403 → 400 → 404 → 409</code> ทันที!'
-    },
-    {
-      cat: 'be', tag: 'PBI 9 · RFC 9457', file: 'backend/src/middleware/errorHandler.js + validate.js',
-      q: 'มาตรฐาน RFC 9457 (Problem Details) ที่ทีมใช้ใน errorHandler.js มีข้อกำหนดสำคัญอย่างไรเมื่อเกิด 400 Validation Failed หลายฟิลด์พร้อมกัน?',
-      opts: [
-        'ตอบ Content-Type: text/plain และแจ้งเฉพาะฟิลด์แรกที่ผิดเพื่อประหยัดเวลา',
-        'ตอบ Content-Type: application/problem+json พร้อม { type, title, status, detail, errors[] } และต้องรวบรวม “ทุกฟิลด์ที่ผิด” ใส่ใน array errors ไม่ใช่หยุดตั้งแต่ฟิลด์แรก',
-        'ตอบ HTTP 200 OK แต่ใส่ฟิลด์ error: true ใน JSON',
-        'ส่ง stack trace ของ Node.js กลับไปให้ Frontend แสดงบนหน้าจอ'
-      ],
-      ans: 1,
-      exp: 'ใน <code>validate.js</code> เราสร้าง <code>const errors = []</code> แล้วตรวจครบทุกฟิลด์ก่อนค่อยโยน <code>VALIDATION_FAILED</code> และใน <code>errorHandler.js</code> ตั้ง header <code>application/problem+json; charset=utf-8</code> ให้ทุก 4xx'
-    },
-    {
-      cat: 'be', tag: 'PBI 11 · Selection Clash', file: 'backend/src/services/selection.service.js',
-      q: 'ใน PBI 11 เงื่อนไข 3 ข้อที่ทำให้ตารางเรียน 2 รายการ “ชนกัน (Overlap)” คืออะไร และถ้าคาบแรกจบ 12:30 คาบสองเริ่ม 12:30 ถือว่าชนหรือไม่?',
-      opts: [
-        'วันเดียวกัน + เวลาทับซ้อน (startA < endB && startB < endA) + สัปดาห์ซ้อนกัน (startWeekA <= endWeekB && startWeekB <= endWeekA) — เวลาแค่แตะกัน 12:30 ไม่ถือว่าชน',
-        'แค่เรียนวันเดียวกันก็ถือว่าชนแล้ว แม้เวลาจะห่างกัน',
-        'เวลาแตะกัน 12:30 ถือว่าชนเพราะไม่มีเวลาเดินเปลี่ยนห้อง',
-        'เช็กเฉพาะห้องเรียนซ้ำกันเท่านั้น'
-      ],
-      ans: 0,
-      exp: 'การใช้เครื่องหมาย <code>&lt;</code> (strict less than) กับเวลาทำให้ <code>09:30-12:30</code> กับ <code>12:30-15:30</code> ไม่ชนกัน (สไลด์ย้ำว่า “they only touch”) และตอน <code>PUT</code> เปลี่ยน section ต้องส่ง <code>excludeCourseId</code> เพื่อไม่ให้เทียบชนกับ section เดิมของวิชาเดียวกัน!'
-    },
-    {
-      cat: 'be', tag: 'PBI 13–15 · X-Today & Clock', file: 'backend/src/utils/clock.util.js',
-      q: 'Header X-Today ใน Sprint 4 มีไว้เพื่ออะไร และ Backend ตัดสินใจอย่างไรว่าคาบเรียนหรือ Make-up “เริ่มไปแล้ว” (409 session-started)?',
-      opts: [
-        'Frontend ต้องส่ง X-Today ทุก request เพื่อบอกเวลาเครื่องผู้ใช้',
-        'X-Today เป็น test-support header ที่ชุดทดสอบส่งมาจำลองเวลาปัจจุบัน (หน้าเว็บจริงห้ามส่ง) Backend แปลงวัน+เวลาคาบเป็น +07:00 แล้วเทียบ Instant: ถ้า sessionStart <= now ถือว่าเริ่มแล้ว (409)',
-        'ใช้ตั้งค่า timezone ของ MySQL ให้เปลี่ยนเป็นเวลาลอนดอน',
-        'ถ้า X-Today รูปแบบผิดให้ข้ามไปใช้เวลาปัจจุบันแทนไม่ต้องตอบ 400'
-      ],
-      ans: 1,
-      exp: '<code>parseXToday()</code> รองรับ ISO 8601 ทุก offset (เช่น <code>+07:00</code>, <code>Z</code>, <code>-07:00</code>) แปลงเป็น UTC Instant แล้วเทียบกับ <code>date + startTime (+07:00)</code> ถ้า <code>X-Today</code> ผิดรูปแบบต้องตอบ <code>400</code> field <code>X-Today</code>'
-    },
-    {
-      cat: 'be', tag: 'PBI 13 · Holiday Batch', file: 'backend/src/services/cancellation.service.js',
-      q: 'Endpoint POST /api/v1/lecturers/:u/holiday-cancellations ที่รับ sessionIds 1–20 รายการ มีพฤติกรรมอย่างไรเมื่อบาง ID ยกเลิกได้ แต่บาง ID ล้มเหลว (เช่น เริ่มเรียนไปแล้ว)?',
-      opts: [
-        'Rollback ทั้งหมดแล้วตอบ 409 (All-or-Nothing)',
-        'ทำงานแบบ Partial Success: ยกเลิกตัวที่ผ่านตามปกติ แล้วตอบ 200 OK พร้อม { cancelled: [...], failed: [{ sessionId, type, detail }] } บอกสาเหตุรายตัว',
-        'ตอบ 500 Internal Server Error',
-        'เงียบไม่แจ้งรายการที่ล้มเหลว ส่งกลับเฉพาะตัวที่สำเร็จ'
-      ],
-      ans: 1,
-      exp: 'PBI 13 ออกแบบการยกเลิกวันหยุดแบบกลุ่มเป็น “Not all or nothing” เพื่อให้ Frontend แสดงสรุปเช่น <code>Cancelled 2 of 3 sessions.</code> พร้อมบรรทัดบอกสาเหตุแต่ละคาบที่พลาด'
-    },
-    {
-      cat: 'be', tag: 'PBI 14 · Move Make-up', file: 'backend/src/services/makeup.service.js',
-      q: 'ในการย้าย Make-up (PUT /api/v1/lecturers/:u/makeups/:id) ข้อใดกล่าวถูกต้องเกี่ยวกับสิทธิ์ (Owner) และฟิลด์ previous?',
-      opts: [
-        'Co-teacher ที่สอนวิชาเดียวกันสามารถย้ายหรือยกเลิก Make-up ของอีกคนได้',
-        'เฉพาะอาจารย์ที่เป็นคนสร้าง (owner) เท่านั้นที่ Move/Cancel ได้ (คนอื่นได้ 403 not-your-makeup) และ previous เก็บเฉพาะค่าเก่าของฟิลด์ที่เปลี่ยนจริง (ฟิลด์ที่ไม่เปลี่ยนเป็น null)',
-        'ถ้าส่งวัน เวลา และห้องเหมือนเดิมทุกช่อง จะตอบ 200 OK และอัปเดต updatedAt ใหม่',
-        'ฟิลด์ previous เก็บประวัติการย้ายทุกครั้งย้อนหลังเป็น array'
-      ],
-      ans: 1,
-      exp: 'Co-teacher สามารถ Cancel/Restore <b>session ปกติ</b> แทนกันได้ (PBI 13) และเห็น Make-up ของกันได้ แต่สิทธิ์ <b>Move / Cancel Make-up</b> เป็นของ <b>owner คนเดียว</b> เท่านั้น และถ้าส่งค่าเหมือนเดิมทุกช่องต้องตอบ <code>409 same-slot</code>!'
-    },
-    {
-      cat: 'be', tag: 'PBI 15 · Make-up Clash Rules', file: 'backend/src/services/makeup.service.js',
-      q: 'ใน PBI 15 (WARN-MAKEUP-CLASH) ข้อใดต่อไปนี้ “ไม่ถูกนำมาเช็กชน” และลำดับการเรียง array clashes ที่ตอบกลับใน 409 คืออะไร?',
-      opts: [
-        'ไม่เช็ก: คาบที่ถูกยกเลิก, คาบต้นทางที่ทดแทน, วิชาเลือก (selections) ของนศ., และตัว Make-up เองตอน Move · เรียงตาม startTime → SESSION ก่อน MAKEUP → id',
-        'ไม่เช็ก: คาบวันหยุด (Holiday) และ Make-up ของอาจารย์ท่านอื่นในวิชา CORE ของนักศึกษา · เรียงตาม code → id',
-        'ไม่เช็ก: คาบของตัวอาจารย์เจ้าของ Make-up เอง · เรียงตาม id น้อยไปมาก',
-        'เช็กทุกอย่างรวมถึง selections ของนักศึกษาทุกคนในหลักสูตร · เรียงตาม MAKEUP ก่อน SESSION'
-      ],
-      ans: 0,
-      exp: 'ตามสไลด์ PBI 15 หน้า 14: <b>เช็ก</b> คาบของอาจารย์เจ้าของ (รวมวันหยุด!) + วิชา <code>CORE</code> ของนักศึกษา (กฎ 4.2.2 vs 4.2.3) + Make-up อื่นของ schedule เดียวกัน; <b>ไม่เช็ก</b> คาบที่ถูกแทน, ที่ถูก cancel, selections ของนศ., และตัวเองตอน Move; เรียง <code>startTime → SESSION ก่อน MAKEUP → id</code>!'
-    },
-
-    // ==================== 4. AUTH & SECURITY (6) ====================
-    {
-      cat: 'auth', tag: 'PBI 10 · JWT 4 Checks', file: 'backend/src/middleware/auth.middleware.js',
-      q: 'Backend ใช้ไลบรารี jose ตรวจ Access Token (JWT) ให้ผ่านครบ 4 ด่านก่อนเชื่อถือ Token ข้อใดคือทั้ง 4 ด่านที่ถูกต้อง?',
-      opts: [
-        '1. Signature (JWKS public key) · 2. Issuer (iss) · 3. Expiry (exp, leeway ≤ 5s) · 4. Client (azp === TEAM_CODE)',
-        '1. Username · 2. Password · 3. Cookie · 4. IP Address',
-        '1. Signature · 2. Audience (aud) · 3. Email · 4. Database Lookup',
-        '1. Base64 Decode อย่างเดียว ไม่ต้องตรวจลายเซ็นเพราะ HTTPS เข้ารหัสแล้ว'
-      ],
-      ans: 0,
-      exp: 'จุดหลอกที่สำคัญมาก: Token ของ Keycloak วิชานี้ไม่มี <code>aud</code> แต่ใช้ <code>azp</code> (Authorized Party) เก็บ <code>TEAM_CODE</code>! ถ้าไม่ตรวจ <code>azp</code> Token ของทีมอื่นที่ออกโดย Keycloak เดียวกันจะแอบเข้ามายิง Backend เราได้!'
-    },
-    {
-      cat: 'auth', tag: 'PBI 10 · 401 vs 403', file: 'backend/src/middleware/auth.middleware.js',
-      q: 'กรณีใดที่ Backend ต้องตอบ 401 Unauthorized และกรณีใดต้องตอบ 403 Forbidden?',
-      opts: [
-        'ไม่มี Token = 403 · นักศึกษาแอบดูตารางของเพื่อนคนอื่น = 401',
-        'ไม่มี Token / Token หมดอายุ / ลายเซ็นปลอม / azp ผิดทีม = 401 · Token ถูกต้องครบ 4 ข้อ แต่ Role ผิด หรือเข้าถึง studentId/username ของคนอื่น = 403',
-        'ทั้งสองกรณีตอบ 401 เหมือนกันทั้งหมด',
-        'Token หมดอายุตอบ 400 · Role ผิดตอบ 404'
-      ],
-      ans: 1,
-      exp: 'จำง่ายๆ จากสไลด์ PBI 9 หน้า 11: <b>401 = “Who are you?”</b> (ยืนยันตัวตนไม่ได้) · <b>403 = “May you?”</b> (รู้แล้วว่าคุณเป็นใคร แต่คุณไม่มีสิทธิ์ทำสิ่งนี้)'
-    },
-    {
-      cat: 'auth', tag: 'PBI 10 · Token Renewal', file: 'frontend/js/auth.js',
-      q: 'ในฟังก์ชัน authFetch() ทำไมต้องเรียก await keycloak.updateToken(30) ก่อนยิง fetch() และเมื่อ updateToken(30) ล้มเหลวใน catch ทำไมต้องใส่ return new Promise(() => {}) หลัง keycloak.login()?',
-      opts: [
-        'เพื่อขอ Token ใหม่ล่วงหน้าถ้าอายุเหลือไม่ถึง 30 วินาที และถ้า Session หมดอายุ (ต่อไม่ได้) ให้ส่งไปหน้า Login โดยค้าง Promise ไว้ไม่ให้โค้ดไหลไปยิง fetch() ต่อ',
-        'เพื่อรอ 30 วินาทีก่อนยิง API ทุกครั้ง',
-        'เพื่อลบ Token ออกจากหน่วยความจำทุก 30 วินาที',
-        'เพื่อให้โค้ดโยน Error 500 ออกมาเปิด Error Dialog'
-      ],
-      ans: 0,
-      exp: 'Access Token มีอายุ 1 ชั่วโมง (Refresh Token / Session 10 ชั่วโมง) การเรียก <code>updateToken(30)</code> ช่วยต่ออายุอัตโนมัติไม่ให้เกิด 401 กลางคัน และเมื่อ Session หมดอายุต้อง redirect ไป login โดย <b>ห้ามส่ง request ออกไป</b> (PBI 10)'
-    },
-    {
-      cat: 'auth', tag: 'PBI 10 · Session Dialog', file: 'frontend/js/components/modal.js',
-      q: 'หากหน้าเว็บต่ออายุ Token ผ่านแล้ว แต่ Backend ยังตอบ 401 หรือ 403 กลับมา หน้าเว็บต้องทำอย่างไร?',
-      opts: [
-        'เงียบไว้แล้วแสดงตารางว่าง',
-        'เปิด Session Dialog ("Your sign-in is not accepted. Please sign out and sign in again.") แบบ Modal ที่ไม่ปิดเมื่อกด Esc/คลิกนอกกล่อง พร้อมปุ่ม Sign Out',
-        'ยิง fetch() ซ้ำวนลูปไม่จำกัดจนกว่าจะได้ 200',
-        'แสดง alert() ของเบราว์เซอร์'
-      ],
-      ans: 1,
-      exp: 'ถ้าหน้าเว็บที่รัน <code>updateToken(30)</code> แล้วยังได้ 401/403 แปลว่าสิทธิ์หรือ Session มีปัญหาจริงๆ (เช่น user ไม่มี role <code>norole01</code>) ต้องเปิด <code>#session-dialog</code> บังคับให้กด Sign Out แล้ว Sign in ใหม่'
-    },
-    {
-      cat: 'auth', tag: 'TR-04 · Privacy', file: 'backend/prisma/schema.prisma',
-      q: 'ตามกฎ TR-04 ทำไมฐานข้อมูลของเรามีตาราง lecturers แต่ “ห้ามมี” ตารางเก็บชื่อ-นามสกุลหรือข้อมูลส่วนตัวของ students?',
-      opts: [
-        'เพราะนักศึกษามีจำนวนมากเกินกว่า MySQL จะเก็บได้',
-        'เพราะข้อมูลนักศึกษาอ่านจาก Keycloak Token และคำนวณชั้นปี/กลุ่มจากรหัส 11 หลัก (เก็บแค่ selections) ส่วนรายชื่ออาจารย์เป็นข้อมูลหลักสูตร (program data) ที่ต้องแสดงในตารางเรียน',
-        'เพราะ Prisma ไม่รองรับตารางชื่อ students',
-        'เพราะอาจารย์ไม่ได้ใช้ Keycloak ในการล็อกอิน'
-      ],
-      ans: 1,
-      exp: 'ตาราง <code>selections</code> เก็บเพียง <code>student_id</code> (11 หลัก) คู่กับ <code>course_id</code> + <code>section</code> เท่านั้น ไม่เก็บชื่อหรือข้อมูลส่วนตัวนักศึกษา (TR-04)!'
-    },
-    {
-      cat: 'auth', tag: 'CI · Offline Auth Test', file: '.github/workflows/ci.yml',
-      q: 'GitHub Actions CI ของทีมทดสอบ PBI 10 (เช่น Token หมดอายุ, azp ผิดทีม, Role ผิด) แบบ Offline 100% โดยไม่พึ่งเซิร์ฟเวอร์ Keycloak จริงได้อย่างไร?',
-      opts: [
-        'ปิด auth.middleware.js ชั่วคราวตอนรัน CI',
-        'ใช้ jose สร้างคู่กุญแจ RSA ชั่วคราว + เปิด Mock JWKS HTTP server จำลอง /certs ใน CI แล้วส่ง KEYCLOAK_JWKS_URI ให้ Backend ตรวจลายเซ็นจริงครบทุกเคส',
-        'เก็บ Token จริงของอาจารย์แบบไม่มีวันหมดอายุไว้ใน Git',
-        'ข้ามการเทส PBI 10 ใน CI ไปเลย'
-      ],
-      ans: 1,
-      exp: 'เพราะ <code>auth.middleware.js</code> ออกแบบให้ override <code>KEYCLOAK_JWKS_URI</code> และ <code>KEYCLOAK_ISSUER</code> ผ่าน environment variable ได้ CI จึงสร้าง Mock JWKS Server และเซ็น JWT เองได้ครบทุกเคส!'
-    },
-
-    // ==================== 5. DATABASE & MIGRATION (6) ====================
-    {
-      cat: 'db', tag: 'Sprint 1 · Schema', file: 'db_design/setdatabase.sql',
-      q: 'ในตาราง courses ทำไมจึงกำหนด UNIQUE (code, title) ร่วมกัน แทนที่จะกำหนด UNIQUE ที่คอลัมน์ code เพียงอย่างเดียว?',
-      opts: [
-        'เพราะ MySQL บังคับว่า UNIQUE ต้องมีอย่างน้อย 2 คอลัมน์',
-        'เพราะรหัสวิชาอย่างเดียวไม่ซ้ำไม่ได้ — วิชาเลือกหัวข้อพิเศษอย่าง INT403, INT521 และ INT540 มีรหัสวิชาเดียวกันแต่เปิดสอนหลายหัวข้อ (title ต่างกัน)',
-        'เพื่อให้ค้นหาด้วย title ได้เร็วขึ้นเท่านั้น',
-        'เพราะ 1 วิชาสามารถมีได้หลาย year_level'
-      ],
-      ans: 1,
-      exp: 'นี่คือรายละเอียดสำคัญในสไลด์ Sprint 1 หน้า 9: <code>INT403</code>, <code>INT521</code>, <code>INT540</code> ใช้รหัสซ้ำกันแต่คนละชื่อหัวข้อ ถ้าใส่ <code>UNIQUE(code)</code> จะ seed ข้อมูล 51 วิชาไม่เข้า!'
-    },
-    {
-      cat: 'db', tag: 'Sprint 3 · M:N Relation', file: 'backend/prisma/schema.prisma',
-      q: 'ทำไมความสัมพันธ์ระหว่างอาจารย์ (lecturers) กับการสอนจึงออกแบบเป็นตารางเชื่อม schedule_lecturer (M:N) ผูกกับ courses_schedule ไม่ใช่ใส่ lecturer_id ไว้ที่ตาราง courses?',
-      opts: [
-        'เพราะอาจารย์สอนเป็น “คาบ/schedule” ไม่ใช่ทั้งวิชา: 1 schedule มีอาจารย์สอนร่วมกัน 2 คนได้ (เช่น DSI111, INT182) และคนละ section/คนละวันของวิชาเดียวกันก็มีอาจารย์คนละคนได้ (เช่น INT130)',
-        'เพราะ 1 อาจารย์สามารถสอนได้แค่วิชาเดียวตลอดภาคการศึกษา',
-        'เพราะ Prisma ไม่รองรับความสัมพันธ์แบบ 1:N',
-        'เพื่อประหยัดพื้นที่เก็บชื่ออาจารย์'
-      ],
-      ans: 0,
-      exp: 'สไลด์ Sprint 3 หน้า 7 ย้ำประโยคทองว่า <b>“A lecturer teaches a schedule, not a course”</b> เช่น INT130 section 1 วันอังคารสอนโดย อ.มนตรี แต่วันพุธสอนโดย อ.โอฬาร!'
-    },
-    {
-      cat: 'db', tag: 'Sprint 3 · 1,181 Sessions', file: 'database/init.sql',
-      q: 'ทำไมใน Sprint 3 เราจึงสร้างตาราง sessions เก็บคาบเรียนรายวันทั้ง 1,181 แถวไว้ในฐานข้อมูลจริงๆ แทนที่จะคำนวณสดจาก courses_schedule ทุกครั้งที่เรียก API?',
-      opts: [
-        'เพราะ JavaScript ไม่สามารถบวกลบวันที่ได้',
-        'ทำให้ Query รายสัปดาห์เร็วมาก (WHERE date BETWEEN) และทำให้แต่ละคาบเรียนรายวันมี session.id คงที่ (1–1181) สำหรับผูก Foreign Key จาก session_cancellations และ makeup_sessions ใน Sprint 4',
-        'เพราะตาราง courses_schedule ถูกลบทิ้งใน Sprint 3',
-        'เพื่อให้สามารถเก็บข้อมูลนักศึกษาในตาราง sessions ได้'
-      ],
-      ans: 1,
-      exp: 'การมีตาราง <code>sessions</code> พร้อม <code>id</code> คงที่ (เรียงตาม <code>date, start_time, schedule_id</code> และตัดวันช่วงสอบออก) คือฐานรากที่ทำให้ Sprint 4 ทำ Cancel รายคาบและ Make-up อ้างอิง <code>session_id</code> ได้!'
-    },
-    {
-      cat: 'db', tag: 'Sprint 4 · Audit History', file: 'db_design/sprint4_migration.sql',
-      q: 'ในตาราง session_cancellations ทำไมจึงกำหนด UNIQUE(session_id) และตอนกด Restore ไม่ลบแถวทิ้งแต่เปลี่ยน status เป็น "RESTORED"?',
-      opts: [
-        'เพราะ MySQL ไม่ยอมให้รันคำสั่ง DELETE บนตารางที่มี Foreign Key',
-        'เพราะตามหลัก “Nothing students were told disappears quietly” หน้าเว็บต้องยังแสดง Note ได้ว่า “Restored on dd/mm/yyyy HH:MM” จาก updated_at และ 1 session มีสถานะล่าสุดเพียงแถวเดียว',
-        'เพื่อให้สามารถยกเลิกคาบเดิมซ้ำได้หลายแถวพร้อมกัน',
-        'เพื่อเก็บรายชื่อนักศึกษาที่ขาดเรียน'
-      ],
-      ans: 1,
-      exp: 'สไลด์ Sprint 4 หน้า 6 เน้นว่าเมื่อเคยแจ้งนักศึกษาแล้วว่ายกเลิก พอกู้คืนจะต้องไม่หายไปเงียบๆ แต่เปลี่ยน Note เป็น <code>Restored on ...</code> (และถ้าจะยกเลิกซ้ำอีกครั้งก็อัปเดตแถวเดิมเป็น <code>CANCELLED</code>)'
-    },
-    {
-      cat: 'db', tag: 'DB Operations · Migration', file: 'database/init.sql vs db_design/sprint4_migration.sql',
-      q: 'เมื่อต้องการอัปเกรดฐานข้อมูลบน VM จริงจาก Sprint 3 (11 ตาราง) เป็น Sprint 4 (13 ตาราง) ทำไมจึง “ห้าม” รัน database/init.sql ทับ แต่ต้องใช้ db_design/sprint4_migration.sql?',
-      opts: [
-        'เพราะ init.sql มีคำสั่ง DROP DATABASE ที่จะล้างข้อมูล selections ของนักศึกษาทิ้งทั้งหมด ส่วน sprint4_migration.sql เขียนแบบ Idempotent เพิ่มเฉพาะคอลัมน์และตารางใหม่โดยไม่ทำข้อมูลเดิมหาย',
-        'เพราะ init.sql ใช้ได้เฉพาะบน Windows เท่านั้น',
-        'เพราะ init.sql มีแค่ 2 ตารางของ Sprint 1',
-        'เพราะ sprint4_migration.sql รันได้โดยไม่ต้องใส่รหัสผ่าน MySQL'
-      ],
-      ans: 0,
-      exp: '<code>database/init.sql</code> เอาไว้สำหรับ Clean Reset หรือเปิด DB ใหม่ตั้งแต่ศูนย์ (เช่นใน CI) ส่วน Production VM ที่มีข้อมูลจริงต้อง Backup ด้วย <code>mysqldump</code> แล้วรัน <code>sprint4_migration.sql</code>!'
-    },
-    {
-      cat: 'db', tag: 'TR-03 · UTF-8', file: 'db_design/sprint4_migration.sql + deploy/README.md',
-      q: 'ตอนรัน mysql หรือ mysqldump บน VM ทำไมต้องใส่ธง --default-character-set=utf8mb4 เสมอ?',
-      opts: [
-        'เพื่อบีบอัดขนาดไฟล์ SQL ให้เล็กลงครึ่งหนึ่ง',
-        'เพื่อรักษาอักขระ UTF-8 (ชื่อวันหยุดภาษาไทย เช่น "วันแม่แห่งชาติ" และเครื่องหมาย en-dash "–" ใน remarks) ไม่ให้เพี้ยนเป็น "???" หรือ mojibake (TR-03)',
-        'เพื่อให้ MySQL รันเร็วขึ้น 10 เท่า',
-        'เพื่อแปลงเวลาในฐานข้อมูลเป็น Asia/Bangkok'
-      ],
-      ans: 1,
-      exp: 'TR-03 บังคับ UTF-8 ทุกชั้น ตั้งแต่การเชื่อมต่อ DB, SQL import/dump, Prisma, Express header <code>charset=utf-8</code> ไปจนถึง <code>&lt;meta charset="UTF-8"&gt;</code> บนหน้าเว็บ!'
-    },
-
-    // ==================== 6. DEPLOY, DOCKER & NGINX (8) ====================
-    {
-      cat: 'deploy', tag: 'TR-02 · 4 Containers', file: 'deploy/compose.yaml',
-      q: 'ในสถาปัตยกรรม 4 Containers ของทีม (zap-proxy-1, zap-web-1, zap-api-1, zap-db-1) container ใดบ้างที่เปิด ports ออกสู่เครื่อง Host/ภายนอก?',
-      opts: [
-        'เปิดพอร์ตทุกตัว (80, 443, 3000, 3306) เพื่อความสะดวก',
-        'เปิดพอร์ตเฉพาะ zap-proxy-1 (80 และ 443) เท่านั้น ส่วน web (:80), api (:3000) และ db (:3306) คุยกันเฉพาะใน Docker internal network',
-        'เปิดเฉพาะ zap-api-1 (3000) และ zap-db-1 (3306)',
-        'เปิดเฉพาะ zap-web-1 และ zap-api-1'
-      ],
-      ans: 1,
-      exp: 'การไม่เปิดพอร์ต <code>3000</code> และ <code>3306</code> ออกสู่ภายนอกช่วยลดพื้นผิวการโจมตี (Attack Surface) ให้ทุกทราฟฟิกวิ่งผ่าน TLS และกติกา Routing ของ <code>zap-proxy-1</code> ทางเดียว!'
-    },
-    {
-      cat: 'deploy', tag: 'Docker Volume', file: 'deploy/compose.yaml',
-      q: 'ใน deploy/compose.yaml ทำไมจึงกำหนด volume zap-db-data เป็น external: true?',
-      opts: [
-        'เพื่อเก็บฐานข้อมูลไว้บน Google Drive',
-        'เพื่อแยกวงจรชีวิตของข้อมูล MySQL ออกจาก compose.yaml ป้องกันไม่ให้ข้อมูล DB หายแม้เผลอรันคำสั่ง docker compose down -v',
-        'เพื่อให้ Frontend อ่านไฟล์ฐานข้อมูลได้โดยตรง',
-        'เพื่อให้ Docker ลบข้อมูลทิ้งอัตโนมัติทุกครั้งที่รีสตาร์ท'
-      ],
-      ans: 1,
-      exp: 'Volume ที่เป็น <code>external: true</code> จะไม่ถูกลบโดย <code>docker compose down -v</code> ช่วยปกป้องข้อมูลสำคัญใน MySQL จากอุบัติเหตุตอน deploy ได้ดีมาก!'
-    },
-    {
-      cat: 'deploy', tag: 'Nginx · HTTP 308', file: 'deploy/proxy/default.conf',
-      q: 'ใน proxy/default.conf การ Redirect จาก HTTP พอร์ต 80 ไป HTTPS พอร์ต 443 ทำไมทีมจึงเลือกใช้ return 308 แทน 301 หรือ 302?',
-      opts: [
-        'เพราะ 308 บีบอัดข้อมูลได้ดีกว่า 301',
-        'เพราะ 308 Permanent Redirect รักษา HTTP Method เดิม (เช่น POST/PUT/DELETE) และ Request Body ไว้ครบ ต่างจาก 301/302 ที่ client มักเปลี่ยนเป็น GET จน Body หาย',
-        'เพราะ Nginx เวอร์ชัน 1.30 ลบคำสั่ง 301 ทิ้งไปแล้ว',
-        'เพราะ 308 ทำให้เบราว์เซอร์ไม่ตรวจสอบ SSL Certificate'
-      ],
-      ans: 1,
-      exp: 'นี่คือคำถามที่อาจารย์สาย Infra/Web ชอบถามมาก! <code>308</code> เป็นมาตรฐาน HTTP สมัยใหม่สำหรับ Permanent Redirect ที่การันตีว่าจะไม่เปลี่ยน <code>POST/PUT/DELETE</code> ให้กลายเป็น <code>GET</code>'
-    },
-    {
-      cat: 'deploy', tag: 'Nginx · Cache & RFC 9457', file: 'deploy/proxy/default.conf',
-      q: 'เหตุใด proxy/default.conf จึงใส่ add_header Cache-Control "no-cache"; ที่ location ของหน้าเว็บ และ “ไม่เปิด” proxy_intercept_errors?',
-      opts: [
-        'no-cache บังคับให้เบราว์เซอร์ตรวจ ETag กับ Nginx ทุกครั้ง (กัน ES Modules แคชไฟล์เก่าผสมไฟล์ใหม่ข้ามเวอร์ชัน) และไม่เปิด proxy_intercept_errors เพื่อไม่ให้ Nginx กลืน 4xx RFC 9457 JSON ของ Express เป็นหน้า HTML error',
-        'no-cache ปิดไม่ให้เบราว์เซอร์โหลดไฟล์ CSS และไม่เปิด proxy_intercept_errors เพื่อให้ Nginx ซ่อน 404 ทั้งหมด',
-        'no-cache ทำให้เว็บโหลดข้อมูลใหม่จาก MySQL ทุก 1 วินาที',
-        'ทั้งสองคำสั่งมีไว้เพื่อเปิดใช้งาน Gzip เท่านั้น'
-      ],
-      ans: 0,
-      exp: '<code>Cache-Control: no-cache</code> ไม่ได้แปลว่า “ห้ามเก็บแคช” แต่แปลว่า “ต้องถาม Nginx ด้วย <code>ETag</code> ก่อนใช้” (ได้ <code>304</code> ถ้าไม่เปลี่ยน / ได้ไฟล์ใหม่ทันทีเมื่อ deploy) และไม่เปิด <code>proxy_intercept_errors</code> เพื่อรักษา <code>application/problem+json</code> จาก Express!'
-    },
-    {
-      cat: 'deploy', tag: 'Nginx · Trailing Slash', file: 'deploy/proxy/default.conf',
-      q: 'ใน proxy/default.conf การใส่เครื่องหมาย / ปิดท้ายใน proxy_pass http://web/; และ proxy_pass http://api:3000/api/; มีผลอย่างไรกับ URL ที่ส่งต่อไปยัง container ปลายทาง?',
-      opts: [
-        'ไม่มีผลอะไร ใส่หรือไม่ใส่ก็เหมือนกัน',
-        'เป็นการตัด prefix /intproj26/<TEAM-PATH>/ ออกก่อนส่งต่อ ทำให้ Express ได้รับ path /api/v1/... และ web ได้รับ /index.html ตรงตามปกติเหมือนตอนรันบนเครื่องตัวเอง',
-        'เป็นการเติม /intproj26/<TEAM-PATH>/ ซ้ำเข้าไปอีก 1 รอบ',
-        'เป็นการบังคับให้รับเฉพาะ HTTP Method GET'
-      ],
-      ans: 1,
-      exp: 'นี่คือหัวใจของ Reverse Proxy ในวิชานี้! Nginx ตัด prefix ลับ <code>/intproj26/&lt;TEAM-PATH&gt;/</code> ออกให้ ทำให้โค้ดใน Express (<code>app.use("/api/v1/...", ...)</code>) ไม่ต้องผูกติดกับชื่อ path ลับของทีมเลย'
-    },
-    {
-      cat: 'deploy', tag: 'Dockerfile · Cache & Security', file: 'deploy/backend/Dockerfile',
-      q: 'ใน deploy/backend/Dockerfile ทำไมต้อง COPY package*.json และ COPY prisma แล้วรัน npm ci && npx prisma generate “ก่อน” COPY . . และทำไมจึงใส่ USER node?',
-      opts: [
-        'เพื่อใช้ประโยชน์จาก Docker Layer Caching (แก้แค่โค้ดใน src/ ไม่ต้องลง npm ใหม่ ทำให้ build เร็วมาก) และ USER node เพื่อรัน Express ด้วยสิทธิ์ non-root ลดความเสี่ยงด้านความปลอดภัย',
-        'เพราะ Docker ห้ามไม่ให้ COPY . . อยู่ก่อนคำสั่ง RUN',
-        'เพราะ USER node จำเป็นต่อการเปิดพอร์ต 3000 ใน Alpine Linux',
-        'เพื่อลบไฟล์ prisma ออกหลังจาก build เสร็จ'
-      ],
-      ans: 0,
-      exp: 'Best practice ของการเขียน Dockerfile ระดับ Production: แยกชั้น dependency ออกจาก source code เพื่อ cache layer + ใส่ <code>.dockerignore</code> กัน <code>.env</code>/<code>node_modules</code> หลุด + รันด้วย <code>USER node</code> ไม่ใช่ <code>root</code>!'
-    },
-    {
-      cat: 'deploy', tag: 'Low-Downtime Update', file: 'deploy/README.md',
-      q: 'เวลาอัปเดตโค้ดใหม่บน VM ด้วยคำสั่ง docker compose up -d --no-deps --force-recreate --wait web api แล้วค่อยสลับ proxy ธง --no-deps และ --wait ช่วยอะไร?',
-      opts: [
-        '--no-deps ลบ container db ทิ้งแล้วสร้างใหม่ · --wait หยุดรอผู้ใช้กด Enter',
-        '--no-deps ป้องกันไม่ให้พ่วงไปรีสตาร์ท zap-db-1 (MySQL ไม่ดับ) · --wait รอจน zap-api-1 ผ่าน healthcheck ก่อนค่อยสลับ proxy เพื่อจับ IP ใหม่และลดโอกาส 502 Bad Gateway',
-        '--no-deps ข้ามการติดตั้ง npm · --wait รอ 10 นาทีก่อนเริ่ม build',
-        'ใช้เพื่อล้างข้อมูลใน volume zap-db-data ให้สะอาดก่อนรัน'
-      ],
-      ans: 1,
-      exp: 'นอกจากนี้ใน <code>compose.yaml</code> เรายังตั้ง <code>restart: true</code> ให้ <code>proxy</code> เมื่อ <code>web</code>/<code>api</code> เปลี่ยนด้วย เพื่อป้องกัน Nginx จำ IP เก่าของ container ที่ถูกลบไปแล้ว (สาเหตุยอดฮิตของ <code>502 Bad Gateway</code>)'
-    },
-    {
-      cat: 'deploy', tag: 'Zero-Error & VM Gate', file: 'deploy/README.md',
-      q: 'ข้อใดคือ “ลำดับ Zero-Error” เมื่อมีการเพิ่มคอลัมน์ใหม่ใน schema.prisma และเหตุใดทีมจึงต้องใช้ Docker Engine (ไม่ใช่ Podman) บน VM?',
-      opts: [
-        'Deploy api ตัวใหม่ก่อนแล้วค่อยรัน DB migration ทีหลัง · ใช้ Docker Engine เพราะ Podman ไม่รองรับ Nginx',
-        'Backup DB และรัน Incremental Migration ก่อน (หรือพร้อมกับ) deploy zap-api-1 ตัวใหม่เพื่อกัน Prisma เจอ Unknown column · ใช้ Docker Engine เพราะสคริปต์ VM Gate (int504check) ตรวจผ่านคำสั่ง docker จริง',
-        'ลบ volume DB ทิ้งก่อนทุกครั้งที่ deploy · ใช้ Docker Engine เพราะฟรีเฉพาะบน Windows',
-        'รัน migration หลังปิดเซิร์ฟเวอร์ครบ 24 ชั่วโมง'
-      ],
-      ans: 1,
-      exp: 'ถ้าเอา API ตัวใหม่ที่มีคอลัมน์ใหม่ใน <code>schema.prisma</code> ขึ้นก่อนรัน migration ทันทีที่มี request เข้ามา Prisma จะพังด้วย <code>Unknown column</code>! และ <code>int504check</code> ใน VM Gate ตรวจ Docker Engine + 4 containers + UTF-8 + <code>express</code> &amp; <code>@prisma/client</code>'
+  function shuffleArr(arr) {
+    const out = arr.slice();
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
     }
-  ];
+    return out;
+  }
 
-  const LABELS = ['A', 'B', 'C', 'D'];
-  const escHtml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-  // สร้างชุดตัวเลือกแบบสลับตำแหน่ง A/B/C/D ให้กระจายสมดุลทุกข้อ
   function makeShuffledQuestions() {
-    return BASE_QUESTIONS.map((q) => {
-      const pairs = q.opts.map((text, idx) => ({ text, isCorrect: idx === q.ans }));
-      for (let i = pairs.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [pairs[i], pairs[j]] = [pairs[j], pairs[i]];
-      }
+    return BASE_QUESTIONS.map((item) => {
+      const perm = shuffleArr([0, 1, 2, 3, 4]);
+      const opts = perm.map((origIdx) => item.opts[origIdx]);
+      const dispAns = item.multi
+        ? item.origAns.map((origA) => perm.indexOf(origA)).sort((a, b) => a - b)
+        : perm.indexOf(item.origAns);
       return {
-        ...q,
-        opts: pairs.map(p => p.text),
-        ans: pairs.findIndex(p => p.isCorrect)
+        ...item,
+        perm,
+        opts,
+        dispAns,
       };
     });
   }
 
-  let QUESTIONS = makeShuffledQuestions();
-  let order = QUESTIONS.map((_, i) => i);
-  const state = new Map(); // baseIndex -> chosenOptionIndex
+  function loadSavedAnswers() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveAnswers(answers) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(answers));
+    } catch {
+      // Ignore storage quota / private mode errors
+    }
+  }
+
+  function isCorrectAnswer(q, savedOrig) {
+    if (savedOrig === undefined) return false;
+    if (q.multi) {
+      if (!Array.isArray(savedOrig) || savedOrig.length !== q.origAns.length) return false;
+      const sorted = [...savedOrig].sort((a, b) => a - b);
+      return sorted.every((val, i) => val === q.origAns[i]);
+    }
+    return savedOrig === q.origAns;
+  }
+
+  let questions = makeShuffledQuestions();
+  let order = questions.map((_, idx) => idx);
+  let answers = loadSavedAnswers(); // { [q.id]: origIdx | origIdx[] }
+  let drafts = {};                  // { [q.id]: origIdx[] } for unsubmitted multi-select
   let activeCat = 'all';
+  let searchQuery = '';
 
   const root = document.getElementById('quiz-root');
   const scoreEl = document.getElementById('q-score');
   const barEl = document.getElementById('q-bar');
+  const metaEl = document.getElementById('q-visible-meta');
+  const searchEl = document.getElementById('q-search');
 
   function updateScore() {
-    let answered = 0, correct = 0, wrong = 0;
-    QUESTIONS.forEach((q, i) => {
-      if (state.has(i)) {
+    let answered = 0;
+    let correct = 0;
+    for (const q of questions) {
+      if (answers[q.id] !== undefined) {
         answered++;
-        if (state.get(i) === q.ans) correct++;
-        else wrong++;
+        if (isCorrectAnswer(q, answers[q.id])) correct++;
       }
+    }
+    const pct = answered ? Math.round((correct / answered) * 100) : 0;
+    scoreEl.textContent = `ตอบแล้ว ${answered} / ${questions.length} · ถูก ${correct} ข้อ${answered ? ` (${pct}%)` : ''}`;
+    barEl.style.width = `${(answered / questions.length) * 100}%`;
+  }
+
+  function getFilteredIndices() {
+    const qText = searchQuery.trim().toLowerCase();
+    return order.filter((idx) => {
+      const q = questions[idx];
+      if (activeCat === 'wrong-only') {
+        if (answers[q.id] === undefined || isCorrectAnswer(q, answers[q.id])) return false;
+      } else if (activeCat === 'unanswered') {
+        if (answers[q.id] !== undefined) return false;
+      } else if (activeCat === 'multi-only') {
+        if (!q.multi) return false;
+      } else if (activeCat !== 'all') {
+        if (q.cat !== activeCat) return false;
+      }
+      if (qText) {
+        const haystack = `${q.q} ${q.tag} ${q.file} ${q.opts.join(' ')} ${q.exp}`.toLowerCase();
+        if (!haystack.includes(qText)) return false;
+      }
+      return true;
     });
-    const pct = Math.round((answered / QUESTIONS.length) * 100);
-    const acc = answered ? ` (${Math.round((correct / answered) * 100)}%)` : '';
-    scoreEl.textContent = `ตอบแล้ว ${answered} / ${QUESTIONS.length} · ถูก ${correct} · ผิด ${wrong}${acc}`;
-    barEl.style.width = `${pct}%`;
-    const wrongBtn = document.querySelector('#q-filters button[data-cat="wrong-only"]');
-    if (wrongBtn) wrongBtn.textContent = `❌ เฉพาะข้อที่ตอบผิด (${wrong})`;
+  }
+
+  function buildCardInnerHtml(q, displayNum) {
+    const badge = CAT_BADGE[q.cat];
+    const savedOrig = answers[q.id];
+    const isAnswered = savedOrig !== undefined;
+    const isRight = isAnswered && isCorrectAnswer(q, savedOrig);
+
+    const savedDispSet = new Set(
+      isAnswered
+        ? (q.multi ? savedOrig.map((o) => q.perm.indexOf(o)) : [q.perm.indexOf(savedOrig)])
+        : []
+    );
+    const draftDispSet = new Set(
+      !isAnswered && q.multi && Array.isArray(drafts[q.id])
+        ? drafts[q.id].map((o) => q.perm.indexOf(o))
+        : []
+    );
+    const correctDispSet = new Set(q.multi ? q.dispAns : [q.dispAns]);
+
+    const optsHtml = q.opts.map((optText, dispIdx) => {
+      let cls = 'q-opt';
+      let extraTag = '';
+      if (isAnswered) {
+        const picked = savedDispSet.has(dispIdx);
+        const right = correctDispSet.has(dispIdx);
+        if (right && picked) {
+          cls += ' is-correct';
+        } else if (right && !picked) {
+          cls += q.multi ? ' is-missed' : ' is-correct';
+          if (q.multi) extraTag = ' <span style="font-size:12px;opacity:.85">(ลืมเลือกข้อนี้)</span>';
+        } else if (!right && picked) {
+          cls += ' is-wrong';
+        }
+      } else if (q.multi && draftDispSet.has(dispIdx)) {
+        cls += ' is-selected';
+      }
+      return `<button type="button" class="${cls}" data-disp="${dispIdx}" ${isAnswered ? 'disabled' : ''}>
+        <span class="opt-k">${LABELS[dispIdx]}</span>
+        <span>${escHtml(optText)}${extraTag}</span>
+      </button>`;
+    }).join('');
+
+    const multiBarHtml = q.multi && !isAnswered
+      ? `<div class="q-multi-actions">
+          <button type="button" class="btn primary q-submit-multi" ${draftDispSet.size === 0 ? 'disabled' : ''}>✅ ตรวจคำตอบ</button>
+          <span class="q-multi-hint">เลือกแล้ว ${draftDispSet.size} ข้อ (คลิกเพื่อเลือก/ยกเลิกได้หลายข้อแล้วกดตรวจคำตอบ)</span>
+        </div>`
+      : '';
+
+    const correctLetters = (q.multi ? q.dispAns : [q.dispAns]).map((d) => LABELS[d]).join(', ');
+    const expPrefix = isAnswered
+      ? (isRight
+          ? `✅ <strong>ถูกต้อง!</strong> (เฉลย: ${correctLetters}) — `
+          : `❌ <strong>ยังไม่ถูก</strong> (เฉลย: ${correctLetters}) — `)
+      : '';
+
+    return `
+      <div class="q-head">
+        <span class="q-num">ข้อที่ ${displayNum}</span>
+        <span class="badge ${badge.cls}">${badge.label}</span>
+        ${q.multi ? '<span class="badge auth">☑️ เลือกหลายข้อ</span>' : ''}
+        <span class="badge">${escHtml(q.tag)}</span>
+        <span style="font-family:var(--mono);font-size:12px;color:var(--muted)">${escHtml(q.file)}</span>
+      </div>
+      <div class="q-title">${escHtml(q.q)}</div>
+      <div class="q-opts">${optsHtml}</div>
+      ${multiBarHtml}
+      <div class="q-exp ${isAnswered ? 'show' : ''}">${expPrefix}${q.exp}</div>
+    `;
+  }
+
+  function applyCardStateClasses(card, q) {
+    card.classList.remove('correct', 'wrong');
+    if (answers[q.id] !== undefined) {
+      card.classList.add(isCorrectAnswer(q, answers[q.id]) ? 'correct' : 'wrong');
+    }
+  }
+
+  function updateSingleCard(card, q, displayNum) {
+    applyCardStateClasses(card, q);
+    card.innerHTML = buildCardInnerHtml(q, displayNum);
   }
 
   function render() {
-    root.innerHTML = '';
-    let shown = 0;
-    order.forEach((baseIdx, displayPos) => {
-      const item = QUESTIONS[baseIdx];
-      const chosen = state.has(baseIdx) ? state.get(baseIdx) : null;
-      const isDone = chosen !== null;
-      const isRight = chosen === item.ans;
+    const visible = getFilteredIndices();
+    metaEl.textContent = `กำลังแสดง ${visible.length} จาก ${questions.length} ข้อ`;
 
-      if (activeCat === 'wrong-only') {
-        if (!isDone || isRight) return;
-      } else if (activeCat !== 'all' && item.cat !== activeCat) {
-        return;
+    if (!visible.length) {
+      let emptyMsg = 'ไม่พบข้อสอบที่ตรงกับเงื่อนไข';
+      if (activeCat === 'wrong-only' && !searchQuery.trim()) {
+        emptyMsg = '🎉 ยอดเยี่ยมมาก! ตอนนี้ยังไม่มีข้อที่ตอบผิดเลยครับ';
+      } else if (activeCat === 'unanswered' && !searchQuery.trim()) {
+        emptyMsg = '🏆 คุณทำข้อสอบครบทุกข้อแล้ว!';
       }
-
-      shown++;
-      const meta = CAT_BADGE[item.cat] || { cls: 'gray', label: item.cat };
-      const card = document.createElement('div');
-      card.className = `q-card ${isDone ? (isRight ? 'correct' : 'wrong') : ''}`;
-
-      const optsHtml = item.opts.map((text, oi) => {
-        let cls = 'q-opt';
-        if (isDone) {
-          if (oi === item.ans) cls += ' is-correct';
-          else if (oi === chosen) cls += ' is-wrong';
-        }
-        return `<button type="button" class="${cls}" data-q="${baseIdx}" data-o="${oi}" ${isDone ? 'disabled' : ''}>
-          <span class="opt-k">${LABELS[oi]}</span>
-          <span>${escHtml(text)}</span>
-        </button>`;
-      }).join('');
-
-      card.innerHTML = `
-        <div class="q-head">
-          <span class="q-num">ข้อ ${displayPos + 1}</span>
-          <span class="badge ${meta.cls}">${meta.label}</span>
-          <span class="badge gray">${escHtml(item.tag)}</span>
-          <span class="file ${meta.cls === 'warn' ? 'be' : meta.cls}">${escHtml(item.file)}</span>
-        </div>
-        <div class="q-title">${escHtml(item.q)}</div>
-        <div class="q-opts">${optsHtml}</div>
-        <div class="q-exp ${isDone ? 'show' : ''}">
-          <b>${isDone ? (isRight ? '<span class="ok">✅ ถูกต้อง!</span>' : `<span class="bad">❌ ยังไม่ถูก</span> (คำตอบคือข้อ <b>${LABELS[item.ans]}</b>)`) : ''}</b><br>
-          ${item.exp}
-        </div>`;
-
-      root.appendChild(card);
-    });
-
-    if (shown === 0) {
-      root.innerHTML = `<div class="callout note"><span class="t">ไม่มีข้อสอบในหมวดนี้</span>${activeCat === 'wrong-only' ? 'ยังไม่มีข้อที่ตอบผิด — เยี่ยมมาก! ลองเลือกดูหมวด “ทั้งหมด” เพื่อทำข้อที่เหลือต่อ' : 'ลองเลือกหมวดอื่นด้านบน'}</div>`;
+      root.innerHTML = `<div class="callout ok"><strong>${emptyMsg}</strong></div>`;
+      updateScore();
+      return;
     }
 
-    root.querySelectorAll('.q-opt').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const qi = Number(btn.dataset.q);
-        const oi = Number(btn.dataset.o);
-        if (state.has(qi)) return;
-        state.set(qi, oi);
-        render();
-        updateScore();
-      });
+    const frag = document.createDocumentFragment();
+    visible.forEach((idx, pos) => {
+      const q = questions[idx];
+      const card = document.createElement('article');
+      card.className = 'q-card';
+      card.dataset.idx = String(idx);
+      card.dataset.pos = String(pos + 1);
+      applyCardStateClasses(card, q);
+      card.innerHTML = buildCardInnerHtml(q, pos + 1);
+      frag.appendChild(card);
     });
+    root.innerHTML = '';
+    root.appendChild(frag);
     updateScore();
   }
 
-  document.querySelectorAll('#q-filters button').forEach(b => {
-    b.addEventListener('click', () => {
-      activeCat = b.dataset.cat;
-      document.querySelectorAll('#q-filters button').forEach(x => x.classList.toggle('primary', x === b));
-      render();
-    });
+  // Event delegation on #quiz-root for smooth 250-card performance
+  root.addEventListener('click', (e) => {
+    const optBtn = e.target.closest('.q-opt');
+    if (optBtn && !optBtn.disabled) {
+      const card = optBtn.closest('.q-card');
+      const idx = Number(card.dataset.idx);
+      const pos = Number(card.dataset.pos);
+      const q = questions[idx];
+      if (answers[q.id] !== undefined) return;
+
+      const dispIdx = Number(optBtn.dataset.disp);
+      const origIdx = q.perm[dispIdx];
+
+      if (!q.multi) {
+        answers[q.id] = origIdx;
+        saveAnswers(answers);
+        updateSingleCard(card, q, pos);
+        updateScore();
+      } else {
+        const cur = Array.isArray(drafts[q.id]) ? drafts[q.id].slice() : [];
+        const at = cur.indexOf(origIdx);
+        if (at >= 0) cur.splice(at, 1);
+        else cur.push(origIdx);
+        drafts[q.id] = cur;
+        optBtn.classList.toggle('is-selected', at < 0);
+        const submitBtn = card.querySelector('.q-submit-multi');
+        const hintEl = card.querySelector('.q-multi-hint');
+        if (submitBtn) submitBtn.disabled = cur.length === 0;
+        if (hintEl) hintEl.textContent = `เลือกแล้ว ${cur.length} ข้อ (คลิกเพื่อเลือก/ยกเลิกได้หลายข้อแล้วกดตรวจคำตอบ)`;
+      }
+      return;
+    }
+
+    const submitBtn = e.target.closest('.q-submit-multi');
+    if (submitBtn && !submitBtn.disabled) {
+      const card = submitBtn.closest('.q-card');
+      const idx = Number(card.dataset.idx);
+      const pos = Number(card.dataset.pos);
+      const q = questions[idx];
+      const cur = Array.isArray(drafts[q.id]) ? drafts[q.id] : [];
+      if (!cur.length) return;
+      answers[q.id] = [...cur].sort((a, b) => a - b);
+      delete drafts[q.id];
+      saveAnswers(answers);
+      updateSingleCard(card, q, pos);
+      updateScore();
+    }
   });
 
-  document.getElementById('q-shuffle').addEventListener('click', () => {
-    for (let i = order.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [order[i], order[j]] = [order[j], order[i]];
-    }
+  document.getElementById('q-filters').addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-cat]');
+    if (!btn) return;
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll('#q-filters [data-cat]').forEach((b) => {
+      b.classList.toggle('primary', b === btn);
+    });
     render();
   });
 
-  document.getElementById('q-reset').addEventListener('click', () => {
-    state.clear();
-    QUESTIONS = makeShuffledQuestions();
-    if (activeCat === 'wrong-only') {
-      activeCat = 'all';
-      document.querySelectorAll('#q-filters button').forEach(x => x.classList.toggle('primary', x.dataset.cat === 'all'));
-    }
+  searchEl.addEventListener('input', (e) => {
+    searchQuery = e.target.value;
+    render();
+  });
+
+  document.getElementById('q-shuffle').addEventListener('click', () => {
+    order = shuffleArr(order);
     render();
   });
 
   document.getElementById('q-reveal').addEventListener('click', () => {
-    QUESTIONS.forEach((q, i) => { if (!state.has(i)) state.set(i, q.ans); });
+    const visible = getFilteredIndices();
+    visible.forEach((idx) => {
+      const q = questions[idx];
+      if (answers[q.id] === undefined) {
+        answers[q.id] = q.multi ? [...q.origAns] : q.origAns;
+        delete drafts[q.id];
+      }
+    });
+    saveAnswers(answers);
     render();
   });
 
+  document.getElementById('q-reset').addEventListener('click', () => {
+    const answeredCount = Object.keys(answers).length;
+    if (answeredCount > 0 && !window.confirm(`ต้องการล้างคำตอบที่ทำไว้ ${answeredCount} ข้อ และสุ่มตัวเลือกใหม่ทั้งหมดใช่ไหม?`)) {
+      return;
+    }
+    answers = {};
+    drafts = {};
+    try { localStorage.removeItem(STORAGE_KEY); } catch {}
+    questions = makeShuffledQuestions();
+    order = questions.map((_, i) => i);
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
   render();
-})();
 </script>
 </body>
 </html>

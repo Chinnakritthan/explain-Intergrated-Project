@@ -17,4 +17,4 @@
 - **🗄️ Database (`database.html`)** — ER Diagram ครบ 13 ตาราง, วิวัฒนาการ Sprint 1–4, Idempotent Migration, Prisma Schema
 - **🚀 Deploy & CI (`devops.html`)** — คู่มือการ Deploy จริงบน Ubuntu VM (`deploy/compose.yaml`, `proxy/default.conf`, Dockerfiles, `.env`, Low-Downtime Update, DB Backup/Migration, Troubleshooting) + CI & Playwright
 - **🗺️ File Map (`filemap.html`)** — เครื่องมือ Interactive คลิกดูไฟล์ทุกไฟล์ในโปรเจกต์ (รวม Sprint 4 และ `deploy/`) ว่าไฟล์ไหนโยงไปไหน
-- **📝 ข้อสอบ (`quiz.html`)** — ข้อสอบปรนัย 50 ข้อ ครอบคลุมปัญหาจริงที่ทีมเจอ/แก้บ่อย และคำถามวัดความเข้าใจทั้งระบบ (FE / BE / Auth / DB / Deploy)
+- **📝 ข้อสอบ (`quiz.html`)** — ข้อสอบปรนัย 250 ข้อ (5 ตัวเลือก A–E + รองรับข้อเลือกได้หลายตัว 50 ข้อ) แบ่งเป็นปัญหาจริงที่ทีมเจอ/แก้บ่อย 100 ข้อ และเจาะลึกอีก 5 หมวด (FE / BE / Auth / DB / Deploy) หมวดละ 30 ข้อ
